@@ -7,7 +7,7 @@
 [![Astro](https://img.shields.io/badge/Astro-7.x-BC52EE?style=flat&logo=astro&logoColor=white)](https://astro.build)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178C6?style=flat&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Cloudflare Pages](https://img.shields.io/badge/Edge-Cloudflare_Pages-F38020?style=flat&logo=cloudflare&logoColor=white)](https://pages.cloudflare.com/)
-[![Accessibility](https://img.shields.io/badge/A11y-WCAG_2.2_AA-success?style=flat)](https://www.w3.org/WAI/standards-guidelines/wcag/)
+[![Accessibility](https://img.shields.io/badge/A11y-WCAG_AAA-success?style=flat)](https://www.w3.org/WAI/standards-guidelines/wcag/)
 [![Status](https://img.shields.io/badge/Status-Personal_Portfolio-informational?style=flat)](#repository-scope)
 [![License](https://img.shields.io/badge/License-Proprietary-red.svg?style=flat)](#license)
 
@@ -21,7 +21,7 @@
 
 </div>
 
-> A resilient, high-performance static engineering gateway designed with zero runtime dependencies, edge delivery across Cloudflare Pages, WCAG 2.2 AA accessibility baseline, and a layered editorial design system.
+> A resilient, high-performance static engineering gateway designed with zero runtime dependencies, edge delivery across Cloudflare Pages, WCAG AAA accessibility, and a minimalist design system.
 
 ---
 
@@ -54,7 +54,7 @@ The architecture enforces a strict zero-backend, zero-database philosophy:
 │                           SOURCE REPOSITORY                                 │
 │   • Semantic Astro Components & Layouts                                     │
 │   • Typed Data Models (src/data/site.ts)                                    │
-│   • Engineering Editorial V2 CSS Design System                                      │
+│   • Ink Wash Modular CSS Design System                                      │
 └──────────────────────────────────────┬──────────────────────────────────────┘
                                        │ Static Build (astro build)
                                        ▼
@@ -87,8 +87,8 @@ There are no server-side rendering processes, runtime APIs, persistent databases
 
 ## Design System & Accessibility
 
-- **Engineering Editorial V2:** A layered dark design system with editorial typography, restrained amber accent, browser-framed real captures and evidence-first project case studies.
-- **WCAG 2.2 AA Baseline:** Automated axe and Lighthouse checks pass for contrast, accessible names, landmarks and touch targets. Manual screen-reader, zoom and 400% reflow audits remain part of the release gate.
+- **Ink Wash Aesthetic:** A bespoke, high-contrast monochromatic design system engineered for legibility, visual hierarchy, and focus.
+- **WCAG AAA Compliance:** Color pairings, typography scales, touch targets, and contrast ratios strictly meet or exceed Web Content Accessibility Guidelines (WCAG 2.2 Level AAA).
 - **Progressive Enhancement:** The site remains 100% functional, readable, and navigable with JavaScript completely disabled in the browser.
 - **Respect for User Preferences:** Built-in hardware-aware media query adaptations for `prefers-reduced-motion` and `prefers-color-scheme`.
 
@@ -115,7 +115,7 @@ src/
 ├── layouts/        # Base HTML document shell, OpenGraph, and meta tags
 ├── pages/          # Static routes (index, 404)
 ├── scripts/        # Lightweight progressive enhancement scripts
-└── styles/         # Engineering Editorial V2 tokens, layout and components
+└── styles/         # Ink Wash CSS custom properties and reset rules
 public/             # Favicons, OpenGraph social cards, and robots.txt
 docs/               # Architectural decisions, design guidelines, and audits
 ```

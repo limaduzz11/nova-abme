@@ -1,6 +1,6 @@
 ---
 import LangSwitch from './LangSwitch.astro';
-import { content, langPaths, type Lang } from '../data/i18n';
+import { content, type Lang } from '../data/i18n';
 
 interface Props {
   lang: Lang;
@@ -8,47 +8,21 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = content[lang];
-const hero = t.hero;
-const homePath = langPaths[lang];
-const currentPath = Astro.url.pathname;
-const isHome = currentPath === homePath || currentPath === homePath.replace(/\/$/, '');
-const localHref = (href: string) => (href.startsWith('#') && !isHome ? `${homePath}${href}` : href);
 ---
 
 <header class="site-header">
-  <div class="container site-header__inner">
-    <a class="brand" href={localHref('#top')}>
+  <div class="site-header__inner">
+    <a class="brand" href="#top" title="Eduardo Paranhos">
       <span class="brand__mark" aria-hidden="true">EP</span>
       <span class="brand__text">
-        <span class="brand__name">Eduardo Paranhos</span>
-        <span class="brand__role">{hero.role}</span>
+        <span class="brand__name">EDUARDO PARANHOS</span>
+        <span class="brand__role">TOTVS PROTHEUS &amp; ADVPL</span>
       </span>
     </a>
 
-    <button
-      class="nav-toggle"
-      type="button"
-      data-nav-toggle
-      aria-expanded="false"
-      aria-controls="primary-nav"
-      aria-label={t.command.menuLabel}
-    >
-      <span class="nav-toggle__label">Menu</span>
-      <span class="nav-toggle__icon" aria-hidden="true"></span>
-    </button>
-
-    <nav class="primary-nav" id="primary-nav" aria-label={t.navLabel} data-nav>
-      {
-        t.nav.map((item) => (
-          <a href={localHref(item.href)} data-nav-link>
-            {item.label}
-          </a>
-        ))
-      }
-    </nav>
-
     <div class="header-actions">
       <LangSwitch lang={lang} />
+
       <button
         class="command-trigger"
         type="button"
@@ -57,13 +31,10 @@ const localHref = (href: string) => (href.startsWith('#') && !isHome ? `${homePa
         aria-haspopup="dialog"
         aria-keyshortcuts="Control+K"
         aria-label={t.command.menuLabel}
-        title={t.command.menuLabel}
       >
-        <span aria-hidden="true">⌘K</span>
+        <span class="command-trigger__label">Menu</span>
+        <kbd aria-hidden="true">Ctrl K</kbd>
       </button>
-      <a class="button button--accent button--small header-cta" href={localHref('#connect')}>
-        {hero.ctaContact}
-      </a>
     </div>
   </div>
 </header>

@@ -1,6 +1,6 @@
 ---
 import { content, type Lang } from '../data/i18n';
-import { cvPaths, projectsData } from '../data/site';
+import { cvPaths, publicLinks, whatsappLink } from '../data/site';
 
 interface Props {
   lang: Lang;
@@ -8,114 +8,42 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = content[lang].hero;
-const hub = projectsData.find((project) => project.id === 'nova-hub');
-const hubItem = hub?.media.kind === 'gallery' ? hub.media.items[0] : undefined;
-const heroImage = hubItem
-  ? {
-      src: hubItem.src,
-      width: hubItem.width,
-      height: hubItem.height,
-      alt: t.captureAlt,
-    }
-  : undefined;
-const imageSizes = '(min-width: 1100px) 560px, (min-width: 760px) 46vw, 100vw';
 ---
 
-<section class="hero" id="top" aria-labelledby="hero-title">
-  <div class="container hero__inner">
-    <div class="hero__copy">
-      <p class="hero__role">{t.role} · São Paulo</p>
+<section class="hero section-shell" id="top" aria-labelledby="hero-title">
+  <div class="hero-grid">
+    <div class="hero-copy reveal">
+      <p class="eyebrow">{t.eyebrow}</p>
 
       <h1 id="hero-title">
-        <span class="hero__name">{t.name}</span>
-        <span class="hero__slogan">
-          {content[lang].heroTitle[0]} <em>{content[lang].heroTitle[1]}</em>
-        </span>
+        <span>{content[lang].heroTitle[0]}</span>
+        <span>{content[lang].heroTitle[1]}</span>
+        <span><em>{content[lang].heroTitle[2]}</em></span>
       </h1>
 
-      <p class="hero__lede">{t.lede}</p>
+      <p class="hero-lede">{t.lede}</p>
 
-      <p class="hero__availability">
-        <span class="status-dot" aria-hidden="true"></span>
-        {t.availability}
-      </p>
-
-      <div class="hero__actions" role="group" aria-label={t.actionsLabel}>
-        <a class="button button--accent" href="#work">
-          <span>{t.ctaProjects}</span>
-          <span aria-hidden="true">→</span>
-        </a>
-        <a class="button" href="#connect">
-          <span>{t.ctaContact}</span>
-          <span aria-hidden="true">↗</span>
-        </a>
-        <a class="text-link" href={cvPaths[lang]} download>
+      <div class="hero-actions" role="group" aria-label={t.actionsLabel}>
+        <a class="button button-primary" href={cvPaths[lang]} download>
           <span>{t.ctaCv}</span>
           <span aria-hidden="true">↓</span>
         </a>
+
+        <a class="button" href={publicLinks.linkedin} target="_blank" rel="noopener noreferrer">
+          <span>{t.ctaLinkedin}</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+
+        <a class="button" href={whatsappLink(lang)} target="_blank" rel="noopener noreferrer">
+          <span>{t.ctaWhatsapp}</span>
+          <span aria-hidden="true">↗</span>
+        </a>
       </div>
 
-      <dl class="hero__stats">
-        {
-          t.stats.map((stat) => (
-            <div class="hero__stat">
-              <dt>{stat.value}</dt>
-              <dd>{stat.label}</dd>
-            </div>
-          ))
-        }
-      </dl>
-    </div>
-
-    <figure class="hero__visual">
-      {
-        heroImage && (
-          <div class="browser-frame">
-            <div class="browser-frame__bar" aria-hidden="true">
-              <span class="browser-frame__dots">
-                <span></span>
-                <span></span>
-                <span></span>
-              </span>
-              <span class="browser-frame__url">nova-hub · tailscale</span>
-              <span class="browser-frame__tag">privado</span>
-            </div>
-            <div class="browser-frame__screen">
-              <picture>
-                <source
-                  type="image/avif"
-                  srcset={`${heroImage.src}-720.avif 720w, ${heroImage.src}.avif ${heroImage.width}w`}
-                  sizes={imageSizes}
-                />
-                <source
-                  type="image/webp"
-                  srcset={`${heroImage.src}-720.webp 720w, ${heroImage.src}.webp ${heroImage.width}w`}
-                  sizes={imageSizes}
-                />
-                <img
-                  src={`${heroImage.src}.webp`}
-                  srcset={`${heroImage.src}-720.webp 720w, ${heroImage.src}.webp ${heroImage.width}w`}
-                  sizes={imageSizes}
-                  width={heroImage.width}
-                  height={heroImage.height}
-                  alt={heroImage.alt}
-                  loading="eager"
-                  decoding="async"
-                  fetchpriority="high"
-                />
-              </picture>
-            </div>
-          </div>
-        )
-      }
-      <figcaption>
-        <span class="hero__caption-label">NOVA HUB</span>
-        <span>{t.captureCaption}</span>
-      </figcaption>
-      <a class="hero__visual-link" href="#work">
-        {t.projectsLink}
-        <span aria-hidden="true">↘</span>
+      <a class="hero-projects" href="#work">
+        <span>{t.projectsLink}</span>
+        <span aria-hidden="true">→</span>
       </a>
-    </figure>
+    </div>
   </div>
 </section>

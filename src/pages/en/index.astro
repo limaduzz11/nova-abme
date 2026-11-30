@@ -1,16 +1,12 @@
 ---
-import AboutSection from '../../components/AboutSection.astro';
 import BusinessSection from '../../components/BusinessSection.astro';
 import ConnectSection from '../../components/ConnectSection.astro';
-import ExperienceSection from '../../components/ExperienceSection.astro';
+import EngineeringIndex from '../../components/EngineeringIndex.astro';
 import Footer from '../../components/Footer.astro';
 import Header from '../../components/Header.astro';
 import Hero from '../../components/Hero.astro';
-import ImpactSection from '../../components/ImpactSection.astro';
 import LabSection from '../../components/LabSection.astro';
 import SelectedWork from '../../components/SelectedWork.astro';
-import SpecialtiesSection from '../../components/SpecialtiesSection.astro';
-import TechStack from '../../components/TechStack.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 
 const lang = 'en' as const;
@@ -20,12 +16,8 @@ const lang = 'en' as const;
   <Header lang={lang} />
   <main id="main-content">
     <Hero lang={lang} />
+    <EngineeringIndex lang={lang} />
     <SelectedWork lang={lang} />
-    <ExperienceSection lang={lang} />
-    <ImpactSection lang={lang} />
-    <SpecialtiesSection lang={lang} />
-    <TechStack lang={lang} />
-    <AboutSection lang={lang} />
     <LabSection lang={lang} />
     <BusinessSection lang={lang} />
     <ConnectSection lang={lang} />

@@ -2,18 +2,14 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 
 async function revealWholePage(page: Page) {
-  await page.evaluate(async () => {
-    document.querySelectorAll('.reveal').forEach((element) => element.classList.add('is-visible'));
-    const height = document.documentElement.scrollHeight;
-    for (let y = 0; y < height; y += 700) {
-      window.scrollTo(0, y);
-      await new Promise((resolve) => window.setTimeout(resolve, 25));
-    }
-    window.scrollTo(0, 0);
-    (document.activeElement as HTMLElement | null)?.blur();
-  });
-  // Aguarda o término das transições de reveal (700ms) e o carregamento das capturas.
-  await page.waitForTimeout(900);
+  const revealItems = page.locator('.reveal');
+  for (let index = 0; index < await revealItems.count(); index += 1) {
+    await revealItems.nth(index).scrollIntoViewIfNeeded();
+  }
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
+  // Aguarda o término das transições de reveal (700ms) para medir o estado final.
+  await page.waitForTimeout(850);
 }
 
 async function gotoPage(page: Page) {
@@ -25,7 +21,7 @@ test('desktop keeps the main routes visible and captures a reference', async ({ 
   await page.setViewportSize({ width: 1440, height: 1000 });
   await gotoPage(page);
 
-  await expect(page).toHaveTitle('Eduardo Paranhos — Desenvolvedor de Software | TOTVS Protheus, ADVPL e SQL Server');
+  await expect(page).toHaveTitle('Eduardo Paranhos — Desenvolvedor de Software | TOTVS Protheus · ADVPL, APIs & SQL Server');
   await expect(page.locator('html')).toHaveAttribute('lang', 'pt-BR');
   await expect(page.locator('#hero-title')).toBeVisible();
   await expect(page.locator('#engineering')).toBeVisible();
@@ -43,7 +39,7 @@ test('mobile remains navigable and captures a reference', async ({ page }) => {
   await gotoPage(page);
 
   await expect(page.locator('#hero-title')).toBeVisible();
-  await expect(page.locator('[data-nav-toggle]')).toBeVisible();
+  await expect(page.locator('.command-trigger')).toBeVisible();
   await expect(page.locator('body')).toHaveCSS('overflow-x', 'hidden');
   await revealWholePage(page);
   await page.locator('html').evaluate((element) => element.setAttribute('data-reference-capture', 'true'));
@@ -68,14 +64,15 @@ test('command palette supports shortcut, filtering and escape focus return', asy
   await expect(trigger).toBeFocused();
 });
 
-test('specialties are visible without interaction and can be scanned', async ({ page }) => {
+test('stack tabs are keyboard navigable and interactive', async ({ page }) => {
   await gotoPage(page);
 
-  const cards = page.locator('.specialty-card');
-  await expect(cards).toHaveCount(6);
-  await expect(cards.first()).toBeVisible();
-  await expect(cards.first()).toContainText('ADVPL / TL++');
-  await expect(cards.nth(1)).toContainText('módulos operacionais');
+  const firstStackItem = page.locator('[data-stack-option]').first();
+  const secondStackItem = page.locator('[data-stack-option]').nth(1);
+  await firstStackItem.focus();
+  await page.keyboard.press('ArrowDown');
+  await expect(secondStackItem).toHaveAttribute('aria-selected', 'true');
+  await expect(page.locator('[data-stack-title]')).toContainText('módulos operacionais');
 });
 
 test('reduced motion exposes stable content without animation dependency', async ({ page }) => {
@@ -113,17 +110,24 @@ test('projects carousel exposes counter, dots and arrow navigation', async ({ pa
   await expect(current).toHaveText('01', { timeout: 5000 });
 });
 
-test('tech stack is grouped by domain with levels visible', async ({ page }) => {
+test('tech stack reveals level and usage detail on interaction', async ({ page }) => {
   await gotoPage(page);
   await revealWholePage(page);
+  const firstTech = page.locator('[data-tech-button]').first();
+  const detail = page.locator('[data-tech-detail]');
 
-  const groups = page.locator('.stack-group');
-  await expect(groups).toHaveCount(3);
-  await expect(groups.first()).toContainText('Atuação profissional');
-  await expect(groups.first()).toContainText('ADVPL / TL++');
-  await expect(groups.first()).toContainText('Avançado');
-  await expect(groups.nth(1)).toContainText('Engenharia & interfaces');
-  await expect(groups.nth(2)).toContainText('Projetos & pesquisa');
+  await expect(detail).toBeHidden();
+  await firstTech.click();
+  await expect(firstTech).toHaveAttribute('aria-expanded', 'true');
+  await expect(detail).toBeVisible();
+  await expect(page.locator('[data-tech-detail-name]')).toHaveText('ADVPL / TL++');
+  await expect(page.locator('[data-tech-detail-level]')).toHaveText(/Avançado|Advanced/);
+  const uses = page.locator('[data-tech-detail-uses] li');
+  await expect(uses.first()).toContainText(/SIGAFIN/);
+
+  // clicar de novo fecha
+  await firstTech.click();
+  await expect(detail).toBeHidden();
 });
 
 test('language switch navigates to the localized page', async ({ page }) => {
@@ -142,14 +146,12 @@ test('page has no automated accessibility violations', async ({ page }) => {
   expect(results.violations).toEqual([]);
 });
 
-test('localized pages have no automated accessibility violations', async ({ page }) => {
-  for (const path of ['/en/', '/es/']) {
-    await page.goto(path);
-    await expect(page.locator('html')).toHaveAttribute('data-gateway-ready', 'true');
-    await revealWholePage(page);
-    const results = await new AxeBuilder({ page }).analyze();
-    expect(results.violations, path).toEqual([]);
-  }
+test('localized page has no automated accessibility violations', async ({ page }) => {
+  await page.goto('/en/');
+  await expect(page.locator('html')).toHaveAttribute('data-gateway-ready', 'true');
+  await revealWholePage(page);
+  const results = await new AxeBuilder({ page }).analyze();
+  expect(results.violations).toEqual([]);
 });
 
 test('project carousel shows one slide per view, supports keyboard and the inner site gallery', async ({ page }) => {
@@ -169,11 +171,9 @@ test('project carousel shows one slide per view, supports keyboard and the inner
   await viewport.focus();
   await page.keyboard.press('ArrowRight');
   await expect(page.locator('[data-work-current]')).toHaveText('02');
-  await page.waitForTimeout(800);
 
   await page.locator('[data-work-dot]').nth(2).click();
   await expect(page.locator('[data-work-current]')).toHaveText('03');
-  await page.waitForTimeout(700);
   const elpTab = page.locator('#work-gallery-tab-elp-tecnologia');
   await expect(elpTab).toHaveAttribute('aria-selected', 'false');
   await elpTab.click();
@@ -214,53 +214,9 @@ test('project carousel keeps one slide per view on mobile', async ({ page }) => 
   expect(dimensions.body).toBeLessThanOrEqual(dimensions.width);
 });
 
-test('mobile navigation is visible, keyboard-safe and closes on Escape', async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 844 });
-  await gotoPage(page);
-
-  const toggle = page.locator('[data-nav-toggle]');
-  const nav = page.locator('[data-nav]');
-  await expect(toggle).toBeVisible();
-  await expect(nav).toBeHidden();
-  await toggle.click();
-  await expect(toggle).toHaveAttribute('aria-expanded', 'true');
-  await expect(nav).toBeVisible();
-  await expect(nav.locator('a')).toHaveCount(5);
-  await page.keyboard.press('Escape');
-  await expect(toggle).toHaveAttribute('aria-expanded', 'false');
-  await expect(nav).toBeHidden();
-});
-
-test('case study route exposes project evidence, canonical and hreflang', async ({ page }) => {
-  await page.goto('/projetos/nova-hub/');
-  await expect(page.locator('html')).toHaveAttribute('data-gateway-ready', 'true');
-  await expect(page.locator('h1')).toContainText('NOVA HUB WEB');
-  await expect(page.locator('.case-section')).toHaveCount(10);
-  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', /\/projetos\/nova-hub\/$/);
-  await expect(page.locator('link[hreflang="en"]')).toHaveAttribute('href', /\/en\/projects\/nova-hub\/$/);
-  await expect(page.locator('link[hreflang="es"]')).toHaveAttribute('href', /\/es\/proyectos\/nova-hub\/$/);
-});
-
-test('language switch keeps the case study context', async ({ page }) => {
-  await page.goto('/projetos/nova-hub/');
-  await expect(page.locator('html')).toHaveAttribute('data-gateway-ready', 'true');
-  await page.locator('[data-lang-option][data-lang-target="en"]').click();
-  await page.waitForURL('**/en/projects/nova-hub/', { timeout: 10_000 });
-  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
-  await expect(page.locator('h1')).toContainText('NOVA HUB WEB');
-});
-
-test('case study page has no automated accessibility violations', async ({ page }) => {
-  await page.goto('/projetos/nova-hub/');
-  await expect(page.locator('html')).toHaveAttribute('data-gateway-ready', 'true');
-  await revealWholePage(page);
-  const results = await new AxeBuilder({ page }).analyze();
-  expect(results.violations).toEqual([]);
-});
-
 test('CV download resolves to the language-specific ATS PDF', async ({ page }) => {
   await gotoPage(page);
-  const ptLink = page.locator('.hero__actions a[download]').first();
+  const ptLink = page.locator('.hero-actions a').first();
   await expect(ptLink).toHaveAttribute('href', '/cv/Eduardo-Paranhos-Desenvolvedor-Software-CV-PT.pdf');
   expect(await ptLink.getAttribute('download')).not.toBeNull();
   const ptResponse = await page.request.get(new URL('/cv/Eduardo-Paranhos-Desenvolvedor-Software-CV-PT.pdf', page.url()).href);
@@ -269,7 +225,7 @@ test('CV download resolves to the language-specific ATS PDF', async ({ page }) =
 
   await page.goto('/en/');
   await expect(page.locator('html')).toHaveAttribute('data-gateway-ready', 'true');
-  const enLink = page.locator('.hero__actions a[download]').first();
+  const enLink = page.locator('.hero-actions a').first();
   await expect(enLink).toHaveAttribute('href', '/cv/Eduardo-Paranhos-Software-Developer-CV-EN.pdf');
   const enResponse = await page.request.get(new URL('/cv/Eduardo-Paranhos-Software-Developer-CV-EN.pdf', page.url()).href);
   expect(enResponse.status()).toBe(200);

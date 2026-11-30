@@ -26,6 +26,3 @@ Thumbs.db
 .vscode/*
 !.vscode/extensions.json
 !.vscode/settings.json
-
-# Local pre-change backups
-_BACKUPS/

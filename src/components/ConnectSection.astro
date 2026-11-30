@@ -1,6 +1,7 @@
 ---
+import TechIcon from './TechIcon.astro';
 import { content, type Lang } from '../data/i18n';
-import { cvPaths, publicLinks, whatsappLink } from '../data/site';
+import { contactChannels, cvPaths, publicLinks, whatsappLink } from '../data/site';
 
 interface Props {
   lang: Lang;
@@ -8,73 +9,69 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = content[lang].connect;
+
+const iconByChannel: Record<string, string> = {
+  whatsapp: 'whatsapp',
+  email: 'mail',
+  cv: 'file',
+  linkedin: 'linkedin',
+  github: 'github',
+  vcard: 'contact',
+};
 ---
 
-<section class="section section--surface connect-section" id="connect" aria-labelledby="connect-title">
-  <div class="container">
-    <header class="connect-head reveal">
-      <p class="eyebrow">{t.eyebrow}</p>
-      <h2 id="connect-title">{t.title}</h2>
-      <p class="connect-head__lead">{t.lead}</p>
-      <p class="connect-head__availability">
-        <span class="status-dot" aria-hidden="true"></span>
-        {t.availability}
-      </p>
-    </header>
-
-    <div class="connect-primary reveal">
-      <a
-        class="connect-action connect-action--accent"
-        href={whatsappLink(lang)}
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        <span class="connect-action__label">{t.channels.whatsapp.label}</span>
-        <span class="connect-action__detail">{t.channels.whatsapp.detail}</span>
-        <span class="connect-action__arrow" aria-hidden="true">↗</span>
-      </a>
-
-      <a class="connect-action" href={publicLinks.email}>
-        <span class="connect-action__label">{t.channels.email.label}</span>
-        <span class="connect-action__detail">{t.channels.email.detail}</span>
-        <span class="connect-action__arrow" aria-hidden="true">↗</span>
-      </a>
-
-      <button class="connect-copy" type="button" data-copy-email={publicLinks.emailRaw} title={t.channels.email.label}>
-        <span data-copy-label>{t.copy}</span>
-      </button>
+<section class="section-shell connect-section" id="connect" aria-labelledby="connect-title">
+  <div class="section-heading section-heading--split reveal">
+    <div>
+      <h2 id="connect-title" set:html={t.title.replace('\n', '<br />')} />
     </div>
-
-    <div class="connect-secondary reveal">
-      <p class="micro-label">{t.secondaryLabel}</p>
-      <ul>
-        <li>
-          <a href={publicLinks.linkedin} target="_blank" rel="noopener noreferrer">
-            LinkedIn <span aria-hidden="true">↗</span>
-          </a>
-        </li>
-        <li>
-          <a href={publicLinks.github} target="_blank" rel="noopener noreferrer">
-            GitHub <span aria-hidden="true">↗</span>
-          </a>
-        </li>
-        <li>
-          <a href={cvPaths[lang]} download>
-            {t.channels.cv.label} <span aria-hidden="true">↓</span>
-          </a>
-        </li>
-        <li>
-          <a href={publicLinks.vcard} download>
-            {t.channels.vcard.label} <span aria-hidden="true">↓</span>
-          </a>
-        </li>
-        <li>
-          <a href={publicLinks.elp} target="_blank" rel="noopener noreferrer">
-            ELP Tecnologia <span aria-hidden="true">↗</span>
-          </a>
-        </li>
-      </ul>
-      <p class="connect-note">{t.note}</p>
-    </div>
+    <p>
+      {t.introBefore}{' '}
+      <a class="inline-link" href={publicLinks.elp} target="_blank" rel="noopener noreferrer">ELP Tecnologia</a>{t.introAfter}
+    </p>
   </div>
+
+  <ul class="connect-tiles reveal">
+    {
+      contactChannels.map((channel) => {
+        const txt = t.channels[channel.id];
+        const href = channel.id === 'whatsapp' ? whatsappLink(lang) : channel.id === 'cv' ? cvPaths[lang] : channel.href;
+        return (
+          <li class:list={['connect-tile', { 'connect-tile--primary': channel.primary }]}>
+            <span class="connect-tile__icon">
+              <TechIcon id={iconByChannel[channel.id]} size={20} />
+            </span>
+
+            <div class="connect-tile__body">
+              <span class="connect-tile__label">{txt.label}</span>
+              <span class="connect-tile__detail">{txt.detail}</span>
+            </div>
+
+            <span class="connect-tile__actions">
+              {channel.copyable && (
+                <button
+                  class="connect-tile__copy"
+                  type="button"
+                  data-copy-email={publicLinks.emailRaw}
+                  title={txt.label}
+                >
+                  <span data-copy-label>{t.copy}</span>
+                </button>
+              )}
+              <a
+                class="connect-tile__action"
+                href={href}
+                target={channel.isExternal ? '_blank' : undefined}
+                rel={channel.isExternal ? 'noopener noreferrer' : undefined}
+                download={channel.download ? true : undefined}
+              >
+                {txt.action}
+                <span aria-hidden="true">{channel.isExternal ? '↗' : '↓'}</span>
+              </a>
+            </span>
+          </li>
+        );
+      })
+    }
+  </ul>
 </section>

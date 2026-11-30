@@ -1,6 +1,5 @@
 ---
 import { content, langHtml, langLabels, langPaths, type Lang } from '../data/i18n';
-import { caseStudyPrefixes } from '../data/site';
 
 interface Props {
   lang: Lang;
@@ -9,13 +8,6 @@ interface Props {
 const { lang } = Astro.props;
 const t = content[lang].langSwitch;
 const languages: Lang[] = ['pt', 'en', 'es'];
-const currentPath = Astro.url.pathname;
-const caseEntry = Object.entries(caseStudyPrefixes).find(([, prefix]) => currentPath.startsWith(`${prefix}/`));
-const caseSlug = caseEntry
-  ? currentPath.slice(caseEntry[1].length + 1).replace(/\/$/, '')
-  : null;
-const hrefFor = (code: Lang): string =>
-  caseSlug ? `${caseStudyPrefixes[code]}/${caseSlug}/` : langPaths[code];
 ---
 
 <div class="lang-switch" role="group" aria-label={t.ariaLabel} data-lang-switch>
@@ -23,7 +15,7 @@ const hrefFor = (code: Lang): string =>
     languages.map((code) => (
       <a
         class="lang-switch__btn"
-        href={hrefFor(code)}
+        href={langPaths[code]}
         hreflang={langHtml[code]}
         lang={langHtml[code]}
         aria-current={code === lang ? 'true' : undefined}

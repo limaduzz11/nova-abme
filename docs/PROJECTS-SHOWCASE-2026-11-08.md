@@ -1,11 +1,5 @@
 # Vitrine de Projetos — implementação e proveniência (2026-11-08)
 
-> **Atualização 2026-11-30:** a vitrine foi evoluída para um índice nominal sempre visível,
-> moldura de navegador, painel direito mais enxuto e estudos de caso localizados em
-> `/projetos/{slug}/`, `/en/projects/{slug}/` e `/es/proyectos/{slug}/`. Ver
-> [REDESIGN-2026-11-30](./REDESIGN-2026-11-30.md). A proveniência das capturas e a regra
-> de imagem real permanecem as mesmas.
-
 ## Escopo
 
 Reformulação da seção **Meus Projetos** do portfólio

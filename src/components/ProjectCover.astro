@@ -5,7 +5,7 @@
  * Decorativas: o nome acessível fica no link que as contém.
  */
 interface Props {
-  id: 'hub' | 'vanta' | 'research' | 'rest-lab' | 'po-ui';
+  id: 'hub' | 'research' | 'rest-lab' | 'po-ui';
 }
 
 const { id } = Astro.props;
@@ -55,37 +55,6 @@ const { id } = Astro.props;
       </g>
       <path class="cv-cursor" d="M244 306h12v4h-12z" />
       <text class="cv-footer" x="48" y="382">TELEMETRY · PTY TERMINAL · ORCHESTRATION — PRIVATE MESH</text>
-    </svg>
-  )}
-
-  {id === 'vanta' && (
-    <svg viewBox="0 0 640 400" aria-hidden="true">
-      <rect class="cv-bg" width="640" height="400" />
-      <g class="cv-grid">
-        <path d="M80 0v400M160 0v400M240 0v400M320 0v400M400 0v400M480 0v400M560 0v400" />
-        <path d="M0 80h640M0 160h640M0 240h640M0 320h640" />
-      </g>
-      <rect class="cv-panel" x="48" y="48" width="544" height="304" />
-      <path class="cv-topbar" d="M48 88h544" />
-      <circle class="cv-dot-a" cx="72" cy="68" r="4" />
-      <circle class="cv-dot" cx="90" cy="68" r="4" />
-      <circle class="cv-dot" cx="108" cy="68" r="4" />
-      <text class="cv-label" x="132" y="72">VANTA READER · LOCAL LIBRARY</text>
-      <g class="cv-tile">
-        <rect x="72" y="112" width="150" height="200" />
-        <rect x="238" y="112" width="150" height="200" />
-        <rect x="404" y="112" width="164" height="200" />
-      </g>
-      <g class="cv-mono">
-        <text x="86" y="136">LIBRARY</text>
-        <text x="252" y="136">READING</text>
-        <text x="418" y="136">PROGRESS</text>
-      </g>
-      <path class="cv-spark" d="M86 172h122M86 192h96M86 212h112M86 232h74M86 252h104" />
-      <path class="cv-bar" d="M252 172h122M252 192h88M252 212h110M252 232h68M252 252h96" />
-      <path class="cv-bar-dim" d="M418 172h134M418 192h98M418 212h120M418 232h76M418 252h108" />
-      <path class="cv-cursor" d="M86 278h12v4h-12z" />
-      <text class="cv-footer" x="48" y="382">OFFLINE-FIRST · EPUB / TXT / CBZ · OPTIONAL CATALOG</text>
     </svg>
   )}
 
