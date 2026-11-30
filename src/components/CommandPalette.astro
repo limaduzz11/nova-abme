@@ -1,5 +1,5 @@
 ---
-import { content, type Lang } from '../data/i18n';
+import { content, langPaths, type Lang } from '../data/i18n';
 import { cvPaths, publicLinks, whatsappLink } from '../data/site';
 
 interface Props {
@@ -10,6 +10,10 @@ const { lang } = Astro.props;
 const t = content[lang].command;
 const nav = content[lang].nav;
 const channels = content[lang].connect.channels;
+const homePath = langPaths[lang];
+const currentPath = Astro.url.pathname;
+const isHome = currentPath === homePath || currentPath === homePath.replace(/\/$/, '');
+const localHref = (href: string) => (href.startsWith('#') && !isHome ? `${homePath}${href}` : href);
 ---
 
 <dialog
@@ -42,10 +46,10 @@ const channels = content[lang].connect.channels;
   </label>
 
   <nav class="command-list" aria-label={t.title} data-command-list>
-    <a href="#top" data-command-item data-command-label={t.home}>{t.home} <span>→</span></a>
+    <a href={localHref('#top')} data-command-item data-command-label={t.home}>{t.home} <span>→</span></a>
     {
       nav.map((item) => (
-        <a href={item.href} data-command-item data-command-label={item.label}>
+        <a href={localHref(item.href)} data-command-item data-command-label={item.label}>
           {item.label} <span>→</span>
         </a>
       ))

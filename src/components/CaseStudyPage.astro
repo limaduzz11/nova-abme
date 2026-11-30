@@ -1,0 +1,308 @@
+---
+import Footer from './Footer.astro';
+import Header from './Header.astro';
+import ProjectCover from './ProjectCover.astro';
+import ProjectDiagram from './ProjectDiagram.astro';
+import { caseStudyPath, projectsData, publicLinks } from '../data/site';
+import { content, langPaths, type Lang } from '../data/i18n';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+interface Props {
+  lang: Lang;
+  projectId: string;
+}
+
+const { lang, projectId } = Astro.props;
+const t = content[lang];
+const csUi = t.caseStudy;
+const project = projectsData.find((item) => item.id === projectId);
+if (!project || !project.caseStudy) {
+  throw new Error(`Estudo de caso inexistente: ${projectId}`);
+}
+const pt = t.work.projects[project.id];
+const cs = t.caseStudies[project.id];
+const projectName = pt.name ?? project.displayName;
+const workHref = `${langPaths[lang]}#work`;
+
+const caseProjects = projectsData.filter((item) => item.caseStudy);
+const currentIndex = caseProjects.findIndex((item) => item.id === project.id);
+const nextProject = caseProjects[(currentIndex + 1) % caseProjects.length];
+const nextText = t.work.projects[nextProject.id];
+const nextName = nextText.name ?? nextProject.displayName;
+
+const alternateLinks = (['pt', 'en', 'es'] as const).map((code) => ({
+  code,
+  href: caseStudyPath(code, project.id),
+}));
+
+const firstItem =
+  project.media.kind === 'gallery'
+    ? project.media.items[0]
+    : project.media.kind === 'screenshot'
+      ? {
+          src: project.media.src,
+          width: project.media.width,
+          height: project.media.height,
+          name: projectName,
+        }
+      : undefined;
+
+const galleryItems = project.media.kind === 'gallery' ? project.media.items.slice(1) : [];
+const imageSizes = '(min-width: 1100px) 960px, 100vw';
+
+const decisionLabel = (index: number) => String(index + 1).padStart(2, '0');
+---
+
+<BaseLayout
+  lang={lang}
+  title={`${projectName} — ${csUi.eyebrow} | Eduardo Paranhos`}
+  description={cs.summary}
+  alternates={alternateLinks}
+>
+  <Header lang={lang} />
+  <main id="main-content">
+    <article class="case-study" id="top">
+      <header class="container case-hero">
+        <nav class="case-breadcrumb" aria-label={csUi.back}>
+          <a href={langPaths[lang]}>Eduardo Paranhos</a>
+          <span aria-hidden="true">/</span>
+          <a href={workHref}>{t.work.headingA} {t.work.headingB}</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">{projectName}</span>
+        </nav>
+
+        <p class="eyebrow">{csUi.eyebrow} · {pt.category}</p>
+        <h1>{projectName}</h1>
+        <p class="case-hero__summary">{cs.summary}</p>
+
+        <dl class="case-meta">
+          <div>
+            <dt>{csUi.role}</dt>
+            <dd>{cs.role}</dd>
+          </div>
+          <div>
+            <dt>{csUi.period}</dt>
+            <dd>{cs.period}</dd>
+          </div>
+          <div>
+            <dt>{csUi.stack}</dt>
+            <dd>{project.stack.map((tool) => tool.name).join(' · ')}</dd>
+          </div>
+          <div>
+            <dt>Status</dt>
+            <dd>{t.work.status[project.status]}</dd>
+          </div>
+        </dl>
+
+        <div class="case-actions">
+          {project.links.map((link) => (
+            <a class="button button--accent" href={link.href} target="_blank" rel="noopener noreferrer">
+              {t.work.links[link.kind]} <span aria-hidden="true">↗</span>
+            </a>
+          ))}
+          <a class="text-link" href={workHref}>
+            ← {csUi.allProjects}
+          </a>
+        </div>
+      </header>
+
+      <div class="container case-capture">
+        <div class="browser-frame">
+          <div class="browser-frame__bar" aria-hidden="true">
+            <span class="browser-frame__dots">
+              <span></span>
+              <span></span>
+              <span></span>
+            </span>
+            <span class="browser-frame__url">{project.displayName.toLowerCase().replace(/\s+/g, '-')} · capture</span>
+            <span class="browser-frame__tag">{csUi.captureLabel}</span>
+          </div>
+
+          {firstItem && (
+            <picture>
+              <source
+                type="image/avif"
+                srcset={`${firstItem.src}-720.avif 720w, ${firstItem.src}.avif ${firstItem.width}w`}
+                sizes={imageSizes}
+              />
+              <source
+                type="image/webp"
+                srcset={`${firstItem.src}-720.webp 720w, ${firstItem.src}.webp ${firstItem.width}w`}
+                sizes={imageSizes}
+              />
+              <img
+                class="case-capture__img"
+                src={`${firstItem.src}.webp`}
+                srcset={`${firstItem.src}-720.webp 720w, ${firstItem.src}.webp ${firstItem.width}w`}
+                sizes={imageSizes}
+                width={firstItem.width}
+                height={firstItem.height}
+                alt={`${projectName} — ${t.work.captureAlt}`}
+                loading="eager"
+                decoding="async"
+                fetchpriority="high"
+              />
+            </picture>
+          )}
+
+          {project.media.kind === 'diagram' && (
+            <div class="work-diagram">
+              <ProjectCover id={project.media.cover} />
+            </div>
+          )}
+        </div>
+        {pt.note && <p class="case-capture__caption">{pt.note}</p>}
+      </div>
+
+      {galleryItems.length > 0 && (
+        <div class="container case-gallery">
+          {galleryItems.map((item) => (
+            <figure class="case-gallery__item">
+              <picture>
+                <source type="image/avif" srcset={`${item.src}-720.avif 720w, ${item.src}.avif ${item.width}w`} sizes="(min-width: 900px) 50vw, 100vw" />
+                <source type="image/webp" srcset={`${item.src}-720.webp 720w, ${item.src}.webp ${item.width}w`} sizes="(min-width: 900px) 50vw, 100vw" />
+                <img
+                  src={`${item.src}-720.webp`}
+                  srcset={`${item.src}-720.webp 720w, ${item.src}.webp ${item.width}w`}
+                  sizes="(min-width: 900px) 50vw, 100vw"
+                  width={item.width}
+                  height={item.height}
+                  alt={`${item.name} — ${t.work.captureAlt}`}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </picture>
+              <figcaption>{item.name}</figcaption>
+            </figure>
+          ))}
+        </div>
+      )}
+
+      <div class="container case-body">
+        <section class="case-section">
+          <p class="case-section__index" aria-hidden="true">01</p>
+          <div>
+            <h2>{csUi.overview}</h2>
+            <p>{pt.description}</p>
+          </div>
+        </section>
+
+        <section class="case-section">
+          <p class="case-section__index" aria-hidden="true">02</p>
+          <div>
+            <h2>{csUi.problem}</h2>
+            <p>{cs.problem}</p>
+          </div>
+        </section>
+
+        <section class="case-section">
+          <p class="case-section__index" aria-hidden="true">03</p>
+          <div>
+            <h2>{csUi.contribution}</h2>
+            <ul class="case-list">
+              {cs.contribution.map((item) => <li>{item}</li>)}
+            </ul>
+          </div>
+        </section>
+
+        <section class="case-section">
+          <p class="case-section__index" aria-hidden="true">04</p>
+          <div>
+            <h2>{csUi.architecture}</h2>
+            <p>{cs.architectureNote}</p>
+            {project.diagram && (
+              <ProjectDiagram id={project.diagram} caption={pt.diagramCaption} />
+            )}
+          </div>
+        </section>
+
+        <section class="case-section">
+          <p class="case-section__index" aria-hidden="true">05</p>
+          <div>
+            <h2>{csUi.decisions}</h2>
+            <dl class="case-decisions">
+              {cs.decisions.map((decision, index) => (
+                <div>
+                  <dt>{decisionLabel(index)} · {decision.title}</dt>
+                  <dd>{decision.text}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </section>
+
+        <section class="case-section">
+          <p class="case-section__index" aria-hidden="true">06</p>
+          <div>
+            <h2>{csUi.security}</h2>
+            <p>{cs.security}</p>
+          </div>
+        </section>
+
+        <section class="case-section">
+          <p class="case-section__index" aria-hidden="true">07</p>
+          <div>
+            <h2>{csUi.validation}</h2>
+            <ul class="case-list">
+              {cs.validation.map((item) => <li>{item}</li>)}
+            </ul>
+          </div>
+        </section>
+
+        <section class="case-section">
+          <p class="case-section__index" aria-hidden="true">08</p>
+          <div>
+            <h2>{csUi.results}</h2>
+            <dl class="case-results">
+              {pt.metrics.map((metric) => (
+                <div>
+                  <dt>{metric.value}</dt>
+                  <dd>{metric.label}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </section>
+
+        <section class="case-section">
+          <p class="case-section__index" aria-hidden="true">09</p>
+          <div>
+            <h2>{csUi.limits}</h2>
+            <p>{cs.limits}</p>
+          </div>
+        </section>
+
+        <section class="case-section">
+          <p class="case-section__index" aria-hidden="true">10</p>
+          <div>
+            <h2>{csUi.links}</h2>
+            <div class="case-links">
+              {project.links.map((link) => (
+                <a class="text-link" href={link.href} target="_blank" rel="noopener noreferrer">
+                  {t.work.links[link.kind]} <span aria-hidden="true">↗</span>
+                </a>
+              ))}
+              {pt.sites?.map((site) => (
+                <a class="text-link" href={site.href} target="_blank" rel="noopener noreferrer">
+                  {site.name} <span aria-hidden="true">↗</span>
+                </a>
+              ))}
+              <a class="text-link" href={publicLinks.github} target="_blank" rel="noopener noreferrer">
+                GitHub <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="container case-next">
+        <p class="micro-label">{csUi.nextProject}</p>
+        <a href={caseStudyPath(lang, nextProject.id)}>
+          <span>{nextName}</span>
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </article>
+  </main>
+  <Footer lang={lang} />
+</BaseLayout>

@@ -27,43 +27,65 @@ if (reducedMotion || !('IntersectionObserver' in window)) {
 }
 
 
-// Stack index: an accessible tablist for technical specialities.
-const stackOptions = selectAll<HTMLButtonElement>('[data-stack-option]');
-const stackContext = select<HTMLElement>('[data-stack-context]');
-const stackCode = select<HTMLElement>('[data-stack-code]');
-const stackTitle = select<HTMLElement>('[data-stack-title]');
-const stackHighlights = select<HTMLElement>('[data-stack-highlights]');
+// Mobile navigation: disclosure with Escape and link activation handling.
+const navToggle = select<HTMLButtonElement>('[data-nav-toggle]');
+const primaryNav = select<HTMLElement>('[data-nav]');
 
-const setStack = (option: HTMLButtonElement, focus = false): void => {
-  stackOptions.forEach((current) => {
-    const active = current === option;
-    current.setAttribute('aria-selected', active ? 'true' : 'false');
-    current.tabIndex = active ? 0 : -1;
+if (navToggle && primaryNav) {
+  const setNavOpen = (open: boolean): void => {
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    primaryNav.classList.toggle('is-open', open);
+  };
+
+  navToggle.addEventListener('click', () => {
+    setNavOpen(navToggle.getAttribute('aria-expanded') !== 'true');
   });
 
-  if (stackContext) stackContext.textContent = option.dataset.context ?? '';
-  if (stackCode) stackCode.textContent = `${option.dataset.number ?? ''} / ${option.dataset.label ?? ''}`;
-  if (stackTitle) stackTitle.textContent = option.dataset.title ?? '';
-  if (stackHighlights) stackHighlights.textContent = option.dataset.highlights ?? '';
-  if (focus) option.focus();
-};
-
-stackOptions.forEach((option, index) => {
-  option.addEventListener('click', () => setStack(option));
-  option.addEventListener('keydown', (event) => {
-    if (!['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(event.key)) return;
-    event.preventDefault();
-    const direction = event.key === 'ArrowUp' ? -1 : 1;
-    const nextIndex =
-      event.key === 'Home'
-        ? 0
-        : event.key === 'End'
-          ? stackOptions.length - 1
-          : (index + direction + stackOptions.length) % stackOptions.length;
-    setStack(stackOptions[nextIndex], true);
+  primaryNav.addEventListener('click', (event) => {
+    if (event.target instanceof Element && event.target.closest('a')) setNavOpen(false);
   });
-});
-if (stackOptions[0]) setStack(stackOptions[0]);
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape' || navToggle.getAttribute('aria-expanded') !== 'true') return;
+    setNavOpen(false);
+    navToggle.focus();
+  });
+
+  document.addEventListener('click', (event) => {
+    if (!(event.target instanceof Node)) return;
+    if (primaryNav.contains(event.target) || navToggle.contains(event.target)) return;
+    if (navToggle.getAttribute('aria-expanded') === 'true') setNavOpen(false);
+  });
+}
+
+// Scrollspy: marca a seção visível no menu sem depender de bibliotecas.
+const navLinks = selectAll<HTMLAnchorElement>('[data-nav-link]');
+if (navLinks.length > 0 && 'IntersectionObserver' in window) {
+  const sections = navLinks
+    .map((link) => {
+      const href = link.getAttribute('href') ?? '';
+      return href.startsWith('#') ? document.getElementById(href.slice(1)) : null;
+    })
+    .filter((section): section is HTMLElement => section !== null);
+
+  const setCurrentNav = (id: string): void => {
+    navLinks.forEach((link) => {
+      if (link.getAttribute('href') === `#${id}`) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+  };
+
+  const sectionObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) setCurrentNav(entry.target.id);
+      });
+    },
+    { rootMargin: '-18% 0px -68% 0px', threshold: 0 },
+  );
+
+  sections.forEach((section) => sectionObserver.observe(section));
+}
 
 // Email copy buttons: copies address with feedback, zero telemetry, zero backends.
 const copyButtons = selectAll<HTMLButtonElement>('[data-copy-email]');
@@ -194,6 +216,8 @@ if (workViewport) {
   let scrollFrame = 0;
   let programmaticScroll = false;
   let programmaticTimer = 0;
+  let scrollGeneration = 0;
+  let pendingTarget = 0;
 
   const setActive = (index: number, announce = true): void => {
     if (!slides.length) return;
@@ -226,18 +250,22 @@ if (workViewport) {
     const slide = slides[clamped];
     if (!slide) return;
 
+    const generation = ++scrollGeneration;
+    pendingTarget = slide.offsetLeft;
     programmaticScroll = true;
     window.clearTimeout(programmaticTimer);
     workViewport.scrollTo({
-      left: slide.offsetLeft,
+      left: pendingTarget,
       behavior: reducedMotionQuery.matches ? 'auto' : 'smooth',
     });
     setActive(clamped);
     // Ignore scroll-driven recalculation while the programmatic animation runs.
-    programmaticTimer = window.setTimeout(finishProgrammaticScroll, 1200);
+    programmaticTimer = window.setTimeout(() => finishProgrammaticScroll(generation, true), 1200);
   };
 
-  const finishProgrammaticScroll = (): void => {
+  const finishProgrammaticScroll = (generation = scrollGeneration, force = false): void => {
+    if (generation !== scrollGeneration) return;
+    if (!force && Math.abs(workViewport.scrollLeft - pendingTarget) > 2) return;
     programmaticScroll = false;
     window.clearTimeout(programmaticTimer);
     syncFromScroll();
@@ -274,7 +302,7 @@ if (workViewport) {
   );
 
   if ('onscrollend' in workViewport) {
-    workViewport.addEventListener('scrollend', finishProgrammaticScroll);
+    workViewport.addEventListener('scrollend', () => finishProgrammaticScroll());
   }
 
   prev?.addEventListener('click', () => scrollToSlide(activeIndex - 1));
@@ -409,65 +437,6 @@ workGalleries.forEach((gallery) => {
 
   selectGallery(0);
 });
-
-// Tech stack: hover shows the level fill (CSS); click reveals where it is applied.
-const techButtons = selectAll<HTMLButtonElement>('[data-tech-button]');
-const techDetail = select<HTMLElement>('[data-tech-detail]');
-if (techButtons.length > 0 && techDetail) {
-  const detailIcon = techDetail.querySelector<HTMLElement>('[data-tech-detail-icon]');
-  const detailName = techDetail.querySelector<HTMLElement>('[data-tech-detail-name]');
-  const detailLevel = techDetail.querySelector<HTMLElement>('[data-tech-detail-level]');
-  const detailUses = techDetail.querySelector<HTMLElement>('[data-tech-detail-uses]');
-
-  const closeTechDetail = (): void => {
-    techButtons.forEach((button) => {
-      button.setAttribute('aria-expanded', 'false');
-      button.closest('.tech-item')?.classList.remove('is-open');
-    });
-    techDetail.hidden = true;
-  };
-
-  techButtons.forEach((button) => {
-    button.addEventListener('click', () => {
-      const isOpen = button.getAttribute('aria-expanded') === 'true';
-      if (isOpen) {
-        closeTechDetail();
-        return;
-      }
-
-      techButtons.forEach((current) => {
-        current.setAttribute('aria-expanded', 'false');
-        current.closest('.tech-item')?.classList.remove('is-open');
-      });
-      button.setAttribute('aria-expanded', 'true');
-      button.closest('.tech-item')?.classList.add('is-open');
-
-      if (detailIcon) {
-        detailIcon.innerHTML = button.querySelector('.tech-orb__icon')?.innerHTML ?? '';
-      }
-      if (detailName) detailName.textContent = button.dataset.techName ?? '';
-      if (detailLevel) detailLevel.textContent = button.dataset.techLevel ?? '';
-      if (detailUses) {
-        detailUses.innerHTML = '';
-        try {
-          const uses = JSON.parse(button.dataset.techUses ?? '[]') as string[];
-          uses.forEach((use) => {
-            const item = document.createElement('li');
-            item.textContent = use;
-            detailUses.appendChild(item);
-          });
-        } catch {
-          /* payload inválido: ignora */
-        }
-      }
-      techDetail.hidden = false;
-    });
-  });
-
-  document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && !techDetail.hidden) closeTechDetail();
-  });
-}
 
 // Language switch: wipe transition between locales (disabled for reduced motion).
 const wipe = select<HTMLElement>('[data-lang-wipe]');

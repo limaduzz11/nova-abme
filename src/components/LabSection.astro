@@ -10,40 +10,36 @@ const { lang } = Astro.props;
 const t = content[lang].lab;
 ---
 
-<section class="section-shell lab-section" id="lab" aria-labelledby="lab-title">
-
-  <div class="lab-layout">
-    <div class="lab-header reveal">
-      <div class="lab-badge-row">
-        <span class="lab-mark" aria-hidden="true">VANTA LABZ</span>
-        <span class="micro-label">{t.eyebrow}</span>
+<section class="section section--surface" id="lab" aria-labelledby="lab-title">
+  <div class="container">
+    <header class="section-head section-head--split reveal">
+      <div>
+        <p class="eyebrow">{t.eyebrow}</p>
+        <h2 id="lab-title">{t.title}</h2>
       </div>
+      <p class="section-head__intro">{t.intro}</p>
+    </header>
 
-      <h2 id="lab-title" set:html={t.title.replace('\n', '<br />')} />
-      <p class="lab-desc">{t.intro}</p>
-    </div>
-
-    <ul class="lab-list reveal">
+    <div class="lab-grid">
       {
         labItems.map((item) => {
           const pt = t.items[item.id];
           return (
-            <li class:list={['lab-row', { 'lab-row--concept': item.maturity === 'concept' }]}>
-              <div class="lab-row__meta">
-                <span class="lab-row__status">{pt.badge}</span>
-                <h3 class="lab-row__name">{pt.name}</h3>
-              </div>
-              <p class="lab-row__desc">{pt.description}</p>
-            </li>
+            <article class="lab-card reveal">
+              <span class="lab-card__badge">{pt.badge}</span>
+              <h3>{pt.name}</h3>
+              <p>{pt.description}</p>
+            </article>
           );
         })
       }
-    </ul>
+    </div>
 
-    <div class="lab-actions reveal">
-      <a class="button button-primary" href={publicLinks.github} target="_blank" rel="noopener noreferrer">
-        <span>{t.action}</span>
-        <span aria-hidden="true">↗</span>
+    <p class="lab-concept-note reveal">{t.conceptNote}</p>
+
+    <div class="section-end reveal">
+      <a class="text-link" href={publicLinks.github} target="_blank" rel="noopener noreferrer">
+        {t.action} <span aria-hidden="true">↗</span>
       </a>
     </div>
   </div>

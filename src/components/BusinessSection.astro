@@ -1,6 +1,6 @@
 ---
 import { content, type Lang } from '../data/i18n';
-import { publicLinks } from '../data/site';
+import { cvPaths, publicLinks } from '../data/site';
 
 interface Props {
   lang: Lang;
@@ -10,41 +10,43 @@ const { lang } = Astro.props;
 const t = content[lang].business;
 ---
 
-<section class="section-shell business-section" id="business" aria-labelledby="business-title">
+<section class="section" id="business" aria-labelledby="business-title">
+  <div class="container">
+    <header class="section-head reveal">
+      <p class="eyebrow">{t.eyebrow}</p>
+      <h2 id="business-title">{t.title}</h2>
+    </header>
 
-  <div class="section-heading reveal">
-    <h2 id="business-title" set:html={t.title.replace('\n', '<br />')} />
-  </div>
-
-  <div class="engagement-grid reveal">
-    <div class="engagement-card">
-      <h3 class="engagement-card__title">{t.cards.role.title}</h3>
-      <p class="engagement-card__desc">{t.cards.role.description}</p>
-      <div class="engagement-card__footer">
-        <span class="engagement-card__note">{t.cards.role.note}</span>
-        <a class="button" href="#connect">
-          <span>{t.cards.role.cta}</span>
-          <span aria-hidden="true">↓</span>
-        </a>
-      </div>
-    </div>
-
-    <div class="engagement-card engagement-card--featured">
-      <h3 class="engagement-card__title">{t.cards.elp.title}</h3>
-      <p class="engagement-card__desc">{t.cards.elp.description}</p>
-      <div class="engagement-card__footer">
-        <span class="engagement-card__note">{t.cards.elp.note}</span>
-        <div class="engagement-actions">
-          <a class="button button-primary" href={publicLinks.elp} target="_blank" rel="noopener noreferrer">
-            <span>{t.cards.elp.cta}</span>
-            <span aria-hidden="true">↗</span>
+    <div class="engage-grid">
+      <article class="engage-card engage-card--primary reveal">
+        <p class="engage-card__audience">{t.recruiterLabel}</p>
+        <h3>{t.cards.role.title}</h3>
+        <p class="engage-card__description">{t.cards.role.description}</p>
+        <p class="engage-card__note">{t.cards.role.note}</p>
+        <div class="engage-card__actions">
+          <a class="button button--accent" href="#connect">
+            {t.cards.role.cta} <span aria-hidden="true">→</span>
           </a>
-          <a class="button" href={publicLinks.elpEmail} title={publicLinks.elpEmailRaw}>
-            <span>{t.cards.elp.ctaEmail}</span>
-            <span aria-hidden="true">↗</span>
+          <a class="text-link" href={cvPaths[lang]} download>
+            {t.cvCta} <span aria-hidden="true">↓</span>
           </a>
         </div>
-      </div>
+      </article>
+
+      <article class="engage-card reveal">
+        <p class="engage-card__audience">{t.companyLabel}</p>
+        <h3>{t.cards.elp.title}</h3>
+        <p class="engage-card__description">{t.cards.elp.description}</p>
+        <p class="engage-card__note">{t.cards.elp.note}</p>
+        <div class="engage-card__actions">
+          <a class="button" href={publicLinks.elp} target="_blank" rel="noopener noreferrer">
+            {t.cards.elp.cta} <span aria-hidden="true">↗</span>
+          </a>
+          <a class="text-link" href={publicLinks.elpEmail} title={publicLinks.elpEmailRaw}>
+            {t.cards.elp.ctaEmail} <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </article>
     </div>
   </div>
 </section>

@@ -7,7 +7,7 @@
 [![Astro](https://img.shields.io/badge/Astro-7.x-BC52EE?style=flat&logo=astro&logoColor=white)](https://astro.build)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178C6?style=flat&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Cloudflare Pages](https://img.shields.io/badge/Edge-Cloudflare_Pages-F38020?style=flat&logo=cloudflare&logoColor=white)](https://pages.cloudflare.com/)
-[![Acessibilidade](https://img.shields.io/badge/A11y-WCAG_AAA-success?style=flat)](https://www.w3.org/WAI/standards-guidelines/wcag/)
+[![Acessibilidade](https://img.shields.io/badge/A11y-WCAG_2.2_AA-success?style=flat)](https://www.w3.org/WAI/standards-guidelines/wcag/)
 [![Status](https://img.shields.io/badge/Status-Portf%C3%B3lio_Pessoal-informational?style=flat)](#escopo-do-repositório)
 [![Licença](https://img.shields.io/badge/Licen%C3%A7a-Propriet%C3%A1ria-red.svg?style=flat)](#licença)
 
@@ -21,7 +21,7 @@
 
 </div>
 
-> Gateway estático de engenharia de alta performance arquitetado com zero dependências de runtime, distribuição global em borda via Cloudflare Pages, acessibilidade WCAG AAA e design system minimalista.
+> Gateway estático de engenharia de alta performance arquitetado com zero dependências de runtime, distribuição global em borda via Cloudflare Pages, acessibilidade WCAG 2.2 AA e design system editorial em camadas.
 
 ---
 
@@ -54,7 +54,7 @@ A arquitetura adota uma filosofia estrita de zero backend e zero banco de dados:
 │                           REPOSITÓRIO FONTE                                 │
 │   • Componentes e Layouts Semânticos em Astro                               │
 │   • Modelos de Dados Tipados (src/data/site.ts)                             │
-│   • Design System CSS Modular Ink Wash                                      │
+│   • Design System CSS Engineering Editorial V2                                      │
 └──────────────────────────────────────┬──────────────────────────────────────┘
                                        │ Build Estático (astro build)
                                        ▼
@@ -87,8 +87,8 @@ Não há processos de renderização no servidor, rotas dinâmicas de API, banco
 
 ## Design System & Acessibilidade
 
-- **Estética Ink Wash:** Design system monocromático de alto contraste projetado para máxima legibilidade, hierarquia visual clara e foco técnico.
-- **Conformidade WCAG AAA:** Contrastes de cores, escalas tipográficas e alvos de toque atendem integralmente aos critérios de nível AAA das Diretrizes de Acessibilidade para Conteúdo Web (WCAG 2.2).
+- **Engineering Editorial V2:** Design system escuro em camadas, com tipografia editorial, acento âmbar disciplinado, capturas reais em moldura de navegador e estudos de caso orientados a evidência.
+- **Baseline WCAG 2.2 AA:** Verificações automatizadas com axe e Lighthouse passam em contraste, nomes acessíveis, landmarks e alvos de toque. Auditoria manual com leitor de tela, zoom e reflow a 400% segue como gate de publicação.
 - **Melhoria Progressiva:** A interface permanece 100% funcional, estruturada e legível mesmo com a execução de JavaScript totalmente desabilitada no navegador.
 - **Respeito às Preferências do Usuário:** Suporte nativo a media queries de acessibilidade para `prefers-reduced-motion` e `prefers-color-scheme`.
 
@@ -115,7 +115,7 @@ src/
 ├── layouts/        # Shell base do documento HTML e metadados OpenGraph
 ├── pages/          # Rotas estáticas (index, 404)
 ├── scripts/        # Scripts leves de melhoria progressiva no navegador
-└── styles/         # Variáveis CSS e reset do design system Ink Wash
+└── styles/         # Tokens, layout e componentes do Engineering Editorial V2
 public/             # Favicons, cartões sociais OpenGraph e robots.txt
 docs/               # Decisões de arquitetura, guias de design e auditorias
 ```

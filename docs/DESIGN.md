@@ -1,116 +1,147 @@
 # DESIGN.md — NOVA Abme / Portfólio Eduardo Paranhos
 
 > Memória visual do projeto. Consultar antes de qualquer alteração de interface.
-> Atualizado: 2026-10-09 (auditoria + upgrade "Blueprint Editorial").
+> Atualizado: 2026-11-30 (redesign V2 "Engineering Editorial").
 
 ## Identidade e personalidade
 
-- **Produto**: portfólio profissional de Eduardo de Lima Paranhos (Profile 001 do NOVA Abme).
-- **Público**: recrutadores técnicos, tech leads e gestores de contratação (CLT/PJ) + clientes B2B (ELP Tecnologia).
-- **Personalidade**: engenharia editorial, sóbria, precisa, sem ornamento. "Soft blueprints" — o site parece um documento técnico bem composto, não um template de marketing.
+- **Produto**: portfólio profissional de Eduardo de Lima Paranhos.
+- **Público**: recrutadores técnicos, tech leads, gestores de contratação (CLT/PJ) e clientes B2B (ELP Tecnologia).
+- **Personalidade**: engenharia editorial, sóbria, precisa, autoral. O site deve parecer um portfólio de engenharia bem composto — não uma documentação técnica, um template de marketing ou um site gerado por IA.
 - **Tom**: direto, verificável, sem adjetivos inflados.
 
 ## Direção estética (nomeada)
 
-**"Blueprint Editorial"** — evolução da identidade "Ink Wash".
+**"Engineering Editorial — Dark Minimalism"**
 
-- Fundo escuro grafite, grid técnico sutil de fundo, composição editorial com muito espaço em branco.
-- Tipografia display com personalidade (Archivo), caixa alta, contraste de peso.
-- **Acento único âmbar técnico** usado com disciplina: estados ativos, marcadores de decisão (timeline), micro-elementos e links em hover. Nunca como decoração de fundo.
-- Nenhum gradiente, nenhuma sombra difusa, nenhuma animação gratuita.
-- O elemento memorável: a régua de trajetória (timeline) e os diagramas de arquitetura em SVG, que materializam "software que funciona no mundo real".
+- Base escura em camadas (`--ink`, `--ink-2`, `--ink-3`), com alternância de superfícies entre seções.
+- Tipografia editorial: Archivo para display, Inter para corpo e metadados, mono do sistema para labels técnicos.
+- Acento âmbar autoral (`#ddb86b`) usado com disciplina: ação primária, estado ativo, resultado e marcadores. Nunca como decoração de fundo.
+- Capturas reais em moldura de navegador; diagramas técnicos autorais apenas quando não há interface gráfica.
+- O elemento memorável: o índice de projetos sempre visível + a captura real em destaque + os estudos de caso com problema → contribuição → decisão → resultado.
+- Sem gradientes decorativos, glassmorphism, glow, partículas, cursor customizado ou animação contínua.
 
 ### O que o design deliberadamente NÃO faz (restraint)
 
-- Não usa foto de fundo, glassmorphism, glow ou neon.
-- Não usa mais de um acento de cor; o estado normal é monocromático.
-- Não repete cards com o mesmo peso visual para conteúdos de maturidades diferentes (projetos executáveis ≠ conceitos).
-- Não usa ícones decorativos sem função.
+- Não usa foto de fundo, neon ou estética hacker.
+- Não usa mais de um acento de cor.
+- Não usa ícones circulares idênticos para tecnologias de pesos diferentes.
+- Não usa carrossel com projetos identificados apenas por números.
+- Não inventa métricas de impacto; usa apenas números verificáveis ou resultados qualitativos.
+- Não usa caixa alta em títulos; caixa alta fica restrita a eyebrows, labels e botões.
 
-## Tokens (fonte única de valores — `:root` em `src/styles/global.css`)
+## Tokens (fonte única: `:root` em `src/styles/global.css`)
 
 | Token | Valor | Papel semântico |
 |---|---|---|
-| `--ink` | `#252525` | Superfície base (fundo) |
-| `--paper` | `#cfcfcf` | Texto principal (9,84:1) |
-| `--bright` | `#e4e4e4` | Texto de ênfase (12,06:1) |
-| `--quiet` | `#a7a7a7` | Texto secundário (6,37:1) |
-| `--muted` | `#7d7d7d` | Numeral decorativo / não-texto (3,72:1) |
-| `--line` | `#545454` | Bordas e réguas (não-texto) |
-| `--accent` | `#e8b44a` | Acento âmbar técnico (8,3:1) |
-| `--accent-soft` | `rgba(232,180,74,.14)` | Fundo sutil de destaque |
-| `--font-display` | `'Archivo', 'Arial', sans-serif` | Títulos e display (self-hosted, subset latin) |
-| `--font-body` | system stack | Corpo (performance, sem download) |
+| `--ink` | `#0d0f12` | Superfície base |
+| `--ink-2` | `#14171b` | Superfície elevada / seção alternada |
+| `--ink-3` | `#1b1f24` | Cards, painéis, hover |
+| `--ink-4` | `#23272d` | Estados ativos e chips |
+| `--paper` | `#f0f0ec` | Texto principal (16,8:1 no `--ink`) |
+| `--quiet` | `#a6a8ae` | Texto secundário (8,1:1) |
+| `--muted` | `#8a8d94` | Labels e texto terciário (5,8:1 no `--ink`) |
+| `--line` | `#30343a` | Divisórias decorativas |
+| `--line-strong` | `#6e7279` | Bordas interativas (3,9:1) |
+| `--accent` | `#ddb86b` | Ação, destaque e estado (10,2:1) |
+| `--accent-strong` | `#f0c97a` | Hover do acento |
+| `--accent-soft` | `rgba(221,184,107,.14)` | Fundo sutil de destaque |
+| `--font-display` | Archivo (self-hosted) | Títulos |
+| `--font-body` | Inter (self-hosted) | Corpo e UI |
+| `--font-mono` | mono do sistema | Labels e metadados |
+| `--measure` | `80rem` (1280px) | Container máximo |
+| `--radius` | `8px` | Cards, botões e chips |
+| `--section-space` | `clamp(4.5rem, 8vw, 7.5rem)` | Ritmo vertical |
 
-- Escala tipográfica: display `clamp()` por seção (h1 2,1→3,6rem; h2 1,75→2,6rem); corpo 0,92→1,06rem.
-- Espaço: `--gutter: clamp(1rem, 4vw, 4rem)`; ritmo vertical por seção (5–7rem).
-- Raio: 0 (cantos retos — identidade editorial). Sombra: nenhuma.
-- Movimento: reveal por IntersectionObserver (opacity/translate 12px), `prefers-reduced-motion` respeitado; transições 160–320ms `cubic-bezier(0.2, 0.8, 0.2, 1)`.
+## Tipografia
 
-## Idiomas (PT/EN/ES)
+- H1: `clamp(2.8rem, 5.6vw, 4.9rem)`, `line-height: .98`, tracking `-.035em`; nome em `0.42em`.
+- H2: `clamp(2.1rem, 4.2vw, 3.35rem)`.
+- H3: `clamp(1.2rem, 1.8vw, 1.5rem)`.
+- Corpo: `1.0625rem` (17px), `line-height: 1.65`.
+- Secundário: `0.9–1.02rem`; labels mono `0.7rem` (12px) ou mais.
+- Parágrafos longos limitados a `~62ch`.
+- Duas famílias baixadas (Archivo + Inter); mono do sistema não é download.
 
-- Rotas dedicadas: `/` (pt), `/en/`, `/es/` — com `hreflang` + `x-default` e canonical próprio.
-- **Lang switch**: pill no header (PT/EN/ES) com transição **wipe** (overlay claro `--paper` + código do idioma
-  em display `--ink`, borda `--accent`, `transform: scaleX` com `cubic-bezier(0.76,0,0.24,1)`; revelação no load
-  via `sessionStorage`; desativado em `prefers-reduced-motion`).
-- Conteúdo 100% traduzido em `src/data/i18n.ts`; dados neutros em `src/data/site.ts`; WhatsApp pré-preenchido por idioma.
+## Grid, espaço e composição
 
-## Seções de destaque (2026-10-09)
+- Container: `min(calc(100% - 2*gutter), 1280px)`; gutter `clamp(1.25rem, 4vw, 4rem)`.
+- Hero em 2 colunas no desktop; 1 coluna até 960px.
+- Projetos: índice de 16rem à esquerda + palco; índice horizontal no tablet e lista de uma coluna no mobile.
+- Especialidades: 3×2 no desktop, 2×3 no tablet, 1 coluna no mobile.
+- Stack: 3 grupos no desktop, 2 + 1 no tablet, 1 no mobile.
+- Case studies: hero editorial, captura full-width, corpo com índice numérico + conteúdo.
+- Raio único de 8px; sombra apenas nas capturas principais.
 
-- **MEUS PROJETOS** (vitrine de um projeto por vez): palco full-width com captura real da interface (ou
-  diagrama declarado para projetos sem GUI), barra "Captura real", zoom em `<dialog>` nativo, categoria,
-  nome, título, descrição, métricas, stack, nota de proveniência, `<details>` "Arquitetura técnica" e links.
-  Contador `01/07`, progress bar, navegação por setas, sete números acessíveis (`aria-current`), teclado no
-  viewport (←/→/Home/End) e swipe nativo por `scroll-snap`. Slides inativos recebem `inert`; o status é
-  anunciado em `aria-live`. O NOVA HUB usa uma galeria interna com 4 módulos (LINK, NEXUS, ARCADIA,
-  N.A.H.I); "Desenvolvimento Web" usa a mesma galeria com OpenPantheon/ELP Tecnologia. No mobile cada card dimensiona pela própria altura; no desktop os cards
-  compartilham a altura do maior slide. Movimento reduzido desativa o smooth scroll.
-- **MINHAS TECNOLOGIAS** (integrada à seção Experiência): 18 orbs com ícones (Simple Icons CC0 +
-  geometrias próprias em `src/data/icons.ts`), hover eleva o orb com borda `--accent`.
-- **Trajetória**: régua com marcador `--accent` no período atual; bullets curtos (2–3 por item).
-- **Dourado (`--accent`)**: reservado a pequenos detalhes — hover de botões/links, marcadores do carousel
-  (progress, dots, categoria, borda de métricas), timeline atual, wipe de idioma, hover de orbs. Nunca em texto corrido.
+## Arquitetura de seções
+
+1. Header sticky com nav visível, idioma, atalho de comando e CTA de contato.
+2. Hero: nome, posicionamento, disponibilidade, CTAs, faixa de números e captura real do NOVA HUB.
+3. Projetos selecionados: índice com os sete nomes, um projeto por vez, moldura de navegador, métricas, stack e link para estudo de caso.
+4. Experiência: timeline vertical com cargo atual destacado e promoção.
+5. Impacto: quatro padrões de entrega com problema, solução e resultado; NDA explícito.
+6. Especialidades: seis cards visíveis, sem clique obrigatório.
+7. Stack: três grupos por domínio, com nível de uso.
+8. Sobre: identidade, princípios e perfis.
+9. Laboratório: VANTA Reader e XNOVA Runtime; conceitos apenas em nota.
+10. Contratação: card de recrutadores primário; ELP Tecnologia secundário.
+11. Contato: WhatsApp e e-mail em destaque, canais secundários em linha.
+12. Footer: identidade, navegação, perfis, copyright e retorno ao topo.
 
 ## Componentes e estados
 
-- **Header**: brand EP + nav + botão Menu (Ctrl+K). States: hover sublinha; focus-visible outline `--paper`.
-- **Botões**: `.button` (borda `--line`, hover borda/`--accent`); `.button-primary` (fundo `--paper`, texto `--ink`, hover fundo `--accent`); `.button-copy` (feedback "Copiado! ✓").
-- **Tablist de especialidades**: `role=tablist`, setas ↑↓ Home End, `aria-selected`, painel único.
-- **Cards de projeto**: número, badge, nome, papel, descrição, stack, diagrama opcional, link GitHub.
-- **Resultados**: cards com tag, métrica-categoria, título e descrição técnica (sem números não medidos).
-- **Timeline**: régua vertical com marcador âmbar no ponto atual; períodos, papel, empresa e contribuições.
-- **VANTA Labz**: agrupado por maturidade (em evolução / em desenvolvimento / conceito).
-- **Contato**: 6 canais; e-mail com copiar; downloads com `download`.
-- **Command palette**: `<dialog>`, filtro por texto, setas e Enter, Esc fecha e devolve foco.
-- **404**: código 404 decorativo `--muted`, sem terminologia interna.
+- **Header**: brand EP + nome, nav central, seletor de idioma, `⌘K` e CTA. Mobile: disclosure com `aria-expanded`, fecha no Esc, clique em link e clique fora. Scrollspy marca a seção atual com `aria-current="location"`.
+- **Botões**: `.button` (outline), `.button--accent` (âmbar), `.button--small`; foco visível `2px` âmbar.
+- **Projetos**: índice `[data-work-dot]` com nome completo; palco com setas, contador, progresso e swipe; slides inativos com `inert`; galeria interna com tabs; lightbox `<dialog>` nativo.
+- **Case study**: rotas `/projetos/{slug}/`, `/en/projects/{slug}/`, `/es/proyectos/{slug}/`; canonical e hreflang próprios; 10 seções; links para GitHub/site.
+- **Command palette**: `<dialog>`, filtro, setas, Enter, Esc e retorno de foco.
+- **Contato**: copiar e-mail com feedback; WhatsApp e e-mail como ações principais; currículo e vCard com `download`; seta `↗` apenas para externo/mailto, `↓` apenas para download.
+- **Reveal**: apenas conteúdo abaixo da dobra; hero nunca é ocultado (LCP). `prefers-reduced-motion` desativa transições.
 
-## Regras responsivas
+## Responsividade
 
-- 1 coluna < 820px (grids); nav colapsa em ≤880px; gutter fluido; alvos de toque ≥44px nos botões.
-- Vitrine: 2 colunas no desktop; 1 coluna e cards de altura natural em ≤900px; tabs da galeria
-  quebram em 2 colunas em ≤900px; números de navegação com 44px em ≤680px.
-- Matriz validada: 320 / 390 / 768 / 1024 / 1440 / 1920 sem overflow horizontal.
+- Matriz validada: 320 / 375 / 390 / 430 / 768 / 1024 / 1280 / 1440 / 1920 sem overflow horizontal.
+- Nav colapsa em ≤960px; header compacto em ≤480px (marca EP, idioma, menu).
+- Projetos: índice horizontal até 960px; lista de uma coluna em ≤480px para exibir nomes completos.
+- Timeline, grids de impacto, laboratório, contratação e contato passam a uma coluna em ≤820px.
+- Case studies: meta em 2 colunas ≤820px e 1 coluna ≤680px; galeria em 1 coluna.
 
-## Capturas reais (2026-11-08)
+## Acessibilidade
 
-- **Regra**: projetos com interface gráfica usam screenshot real; projetos sem GUI usam diagrama declarado
-  (`kind: 'diagram'`) e nunca são rotulados como captura. Nenhuma imagem gerada por IA ou mockup genérico.
-- **Formatos**: AVIF + WebP em 1440w/720w (ou 1280w/720w para o VANTA), `<picture>` com `srcset`/`sizes`,
-  `width`/`height` explícitos, `loading="lazy"` e `decoding="async"`.
-- **Proveniência e mascaramento**: ver `docs/PROJECTS-SHOWCASE-2026-11-08.md`.
-- **Pendência**: captura do `protheus-po-ui-template` depende do pacote TOTVS não público; registrada no
-  painel de transparência da própria seção.
+- Baseline WCAG 2.2 AA: contraste de texto ≥4,5:1; bordas interativas ≥3:1; alvos ≥44px nos controles principais.
+- Skip link; landmarks; headings hierárquicos; `lang` por rota; `alt` descritivo; nomes acessíveis em botões e links.
+- `aria-live` para o carrossel; `aria-current` no índice; `inert` nos slides inativos.
+- `prefers-reduced-motion` respeitado; sem animação contínua.
+- Evidência automatizada: axe (Playwright) sem violações em PT/EN/ES e na página de case; Lighthouse mobile 100 em Acessibilidade.
+- Pendente de gate manual: leitor de tela (NVDA/VoiceOver), zoom 200%/400%, reflow e teste com participantes.
+
+## Performance
+
+- HTML estático, CSS externo, JS de ~9KB; sem frameworks de cliente.
+- Fontes self-hosted, WOFF2, preload de Archivo e Inter.
+- Imagens AVIF/WebP com `srcset`, `sizes`, dimensões explícitas e `loading="lazy"` (exceto hero).
+- Servidor de preview local com gzip para paridade com a borda.
+- Baseline Lighthouse mobile (simulado, local com gzip): Performance 98, Acessibilidade 100, Boas práticas 100, SEO 100; LCP 0,9s; CLS 0; TBT 170ms.
+- Desktop simulado: Performance 90; LCP 1,4s; TBT 0ms; CLS 0. A diferença de score vem de FCP/SI sob throttling de CPU/rede; validar em produção com dados reais.
+
+## Estudos de caso
+
+- `NOVA HUB WEB`, `VANTA Reader`, `NOVA CRM` e `Desenvolvimento Web`.
+- Cada página contém: visão geral, problema, contribuição, arquitetura, decisões técnicas, segurança, validação, resultados, limites e links.
+- Projetos sem página de case (protheus-research, protheus-rest-lab, protheus-po-ui-template) permanecem no índice com link para GitHub ou diagrama declarado.
+- Nenhuma captura de interface é mockup gerado por IA; dados sensíveis são mascarados.
 
 ## Referências e decisões
 
-- Identidade original "Ink Wash" (ADR-001..004): dark-first, estático, sem tracker.
-- Modelos consultados: literatura de portfólios de engenharia (estrutura problema→solução→evidência), WCAG 2.2 AA, Core Web Vitals.
-- Decisões da auditoria 2026-10-09: título "Desenvolvedor de Software | TOTVS Protheus" (consistente com CV); acento âmbar; sem métricas não medidas.
+- Auditoria UI/UX de 2026-11-30 (documento recebido pelo usuário): identidade preservada, mas com camadas, tipografia, navegação visível, hero em duas colunas, índice nominal de projetos e cases.
+- Referências conceituais: Linear/Vercel (precisão e hierarquia), Rasmus Andersson (personalidade tipográfica), Brittany Chiang (leitura de experiência).
+- Decisões: manter Astro + Cloudflare Pages; não introduzir framework de UI; não usar CDN de fontes; não usar `unsafe-inline` no CSP.
 
 ## Restrições a preservar
 
 1. Sem dependências de runtime além de Astro + sitemap.
-2. Sem fonts de terceiros em CDN (self-hosted, subset, `font-display: swap`, preload).
-3. Headers de segurança do Cloudflare Pages (`_headers`) intocados.
-4. Conteúdo em pt-BR; `lang="pt-BR"`.
-5. Lighthouse mobile ≥ 95 em todas as categorias (baseline atual 99–100).
+2. Fontes self-hosted; sem CDN de terceiros. Archivo e Inter sob SIL OFL, com licenças em `public/fonts/OFL-*.txt`.
+3. Headers de segurança do Cloudflare Pages (`_headers`) intocados; `style-src 'self'` impede CSS inline.
+4. Conteúdo PT-BR como padrão; EN/ES com paridade editorial.
+5. Nenhuma métrica inventada; resultados não medidos ficam qualitativos ou são omitidos.
+6. Toda captura de interface deve ser real e mascarada quando necessário.

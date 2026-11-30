@@ -5,7 +5,7 @@
  * legenda traduzida via prop `caption`.
  */
 interface Props {
-  id: 'hub' | 'research' | 'rest-lab' | 'po-ui';
+  id: 'hub' | 'vanta' | 'research' | 'rest-lab' | 'po-ui';
   caption: string;
 }
 
@@ -57,6 +57,40 @@ const { id, caption } = Astro.props;
         </g>
         <path class="dg-mesh" d="M106 150 H654" />
         <text class="dg-mesh-label" x="380" y="168" text-anchor="middle">PRIVATE TAILSCALE MESH · NO PUBLIC EXPOSURE</text>
+      </svg>
+    )
+  }
+
+  {
+    id === 'vanta' && (
+      <svg viewBox="0 0 760 132" role="img" aria-label="VANTA Reader architecture: local library and EPUB/TXT/CBZ readers with an optional public catalog as a discovery channel.">
+        <g class="dg-box">
+          <rect x="16" y="22" width="210" height="80" />
+          <rect x="274" y="22" width="210" height="80" />
+          <rect x="532" y="22" width="212" height="80" />
+        </g>
+        <g class="dg-title">
+          <text x="30" y="44">LOCAL LIBRARY</text>
+          <text x="288" y="44">READERS</text>
+          <text x="546" y="44">PUBLIC CATALOG</text>
+        </g>
+        <g class="dg-item">
+          <text x="30" y="66">SQLite · progress</text>
+          <text x="30" y="84">downloads · metadata</text>
+          <text x="288" y="66">EPUB · TXT · CBZ</text>
+          <text x="288" y="84">distraction-free UI</text>
+          <text x="546" y="66">optional discovery</text>
+          <text x="546" y="84">network only on demand</text>
+        </g>
+        <g class="dg-edge">
+          <path d="M226 62 H274" />
+          <path d="M484 62 H532" />
+        </g>
+        <g class="dg-label">
+          <text x="234" y="56">local files</text>
+          <text x="492" y="56">HTTP</text>
+        </g>
+        <text class="dg-mesh-label" x="380" y="122" text-anchor="middle">OFFLINE-FIRST · NETWORK IS OPTIONAL</text>
       </svg>
     )
   }

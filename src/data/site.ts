@@ -45,7 +45,7 @@ export const cvPaths = {
 
 export type ProjectStatus = 'live' | 'demo' | 'development' | 'lab';
 export type ProjectLinkKind = 'github' | 'site' | 'product';
-export type ProjectCoverId = 'hub' | 'research' | 'rest-lab' | 'po-ui';
+export type ProjectCoverId = 'hub' | 'vanta' | 'research' | 'rest-lab' | 'po-ui';
 
 export interface ProjectLink {
   kind: ProjectLinkKind;
@@ -88,6 +88,8 @@ export interface ProjectData {
   status: ProjectStatus;
   media: ProjectMedia;
   diagram?: ProjectCoverId;
+  /** Projetos com página própria de estudo de caso. */
+  caseStudy?: boolean;
   stack: readonly { icon: string; name: string }[];
   links: readonly ProjectLink[];
 }
@@ -105,6 +107,7 @@ export const projectsData: readonly ProjectData[] = [
     displayName: 'NOVA HUB WEB',
     number: '01',
     status: 'live',
+    caseStudy: true,
     media: {
       kind: 'gallery',
       items: [
@@ -152,13 +155,14 @@ export const projectsData: readonly ProjectData[] = [
     displayName: 'VANTA Reader',
     number: '02',
     status: 'development',
+    caseStudy: true,
     media: {
       kind: 'screenshot',
       src: '/images/projects/vanta-reader',
       width: 1440,
       height: 900,
     },
-    diagram: 'hub',
+    diagram: 'vanta',
     stack: [
       { icon: 'flutter', name: 'Flutter' },
       { icon: 'dart', name: 'Dart' },
@@ -172,6 +176,7 @@ export const projectsData: readonly ProjectData[] = [
     displayName: 'Desenvolvimento Web',
     number: '03',
     status: 'live',
+    caseStudy: true,
     media: {
       kind: 'gallery',
       items: [
@@ -206,6 +211,7 @@ export const projectsData: readonly ProjectData[] = [
     displayName: 'NOVA CRM',
     number: '04',
     status: 'demo',
+    caseStudy: true,
     media: {
       kind: 'screenshot',
       src: '/images/projects/nova-crm',
@@ -295,34 +301,34 @@ export const techStackItems: readonly TechStackItem[] = [
   { id: 'cpp', icon: 'cpp', name: 'C++', level: 'basic' },
 ] as const;
 
+export const caseStudyPrefixes = {
+  pt: '/projetos',
+  en: '/en/projects',
+  es: '/es/proyectos',
+} as const;
+
+export function caseStudyPath(lang: 'pt' | 'en' | 'es', slug: string): string {
+  return `${caseStudyPrefixes[lang]}/${slug}/`;
+}
+
+export type TechGroupId = 'core' | 'build' | 'projects';
+
+/** Agrupamento editorial da stack: evita tratar 18 tecnologias com o mesmo peso. */
+export const techGroups: readonly { id: TechGroupId; itemIds: readonly string[] }[] = [
+  { id: 'core', itemIds: ['advpl', 'protheus', 'sqlserver', 'rest', 'soap', 'jobs'] },
+  { id: 'build', itemIds: ['poui', 'angular', 'javascript', 'typescript', 'nodejs', 'linux'] },
+  { id: 'projects', itemIds: ['github', 'git', 'flutter', 'docker', 'python', 'cpp'] },
+] as const;
+
 export interface LabItemData {
   id: string;
   maturity: 'active' | 'concept';
 }
 
+/** Apenas projetos com código ou protótipo verificável entram na vitrine do laboratório. */
 export const labItems: readonly LabItemData[] = [
   { id: 'vanta-reader', maturity: 'active' },
   { id: 'xnova-runtime', maturity: 'active' },
-  { id: 'vanta-feed', maturity: 'concept' },
-  { id: 'vanta-scan', maturity: 'concept' },
-] as const;
-
-export interface ContactChannelData {
-  id: string;
-  href: string;
-  isExternal: boolean;
-  download?: boolean;
-  copyable?: boolean;
-  primary?: boolean;
-}
-
-export const contactChannels: readonly ContactChannelData[] = [
-  { id: 'whatsapp', href: publicLinks.whatsapp, isExternal: true, primary: true },
-  { id: 'email', href: publicLinks.email, isExternal: false, copyable: true, primary: true },
-  { id: 'cv', href: publicLinks.cv, isExternal: false, download: true, primary: true },
-  { id: 'linkedin', href: publicLinks.linkedin, isExternal: true },
-  { id: 'github', href: publicLinks.github, isExternal: true },
-  { id: 'vcard', href: publicLinks.vcard, isExternal: false, download: true },
 ] as const;
 
 export const whatsappMessages = {

@@ -9,6 +9,7 @@ interface Props {
   noindex?: boolean;
   title?: string;
   description?: string;
+  alternates?: readonly { code: Lang; href: string }[];
 }
 
 const { lang, noindex = false } = Astro.props;
@@ -22,10 +23,16 @@ const canonical = new URL(Astro.url.pathname, configuredSite).href;
 const socialImage = new URL(toPath('/og-image.png'), configuredSite).href;
 
 const languages: Lang[] = ['pt', 'en', 'es'];
-const alternates = languages.map((code) => ({
-  code,
-  hreflang: langHtml[code],
-  href: new URL(langPaths[code], configuredSite).href,
+const alternateLinks =
+  Astro.props.alternates ??
+  languages.map((code) => ({
+    code,
+    href: langPaths[code],
+  }));
+const alternates = alternateLinks.map((alternate) => ({
+  ...alternate,
+  hreflang: langHtml[alternate.code],
+  href: new URL(alternate.href, configuredSite).href,
 }));
 
 const profilePageSchema = {
@@ -78,7 +85,7 @@ const profilePageSchema = {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#252525" />
+    <meta name="theme-color" content="#0d0f12" />
     <meta name="color-scheme" content="dark" />
     <meta name="format-detection" content="telephone=no" />
     <meta name="robots" content={noindex ? 'noindex,nofollow' : 'index,follow'} />
@@ -95,6 +102,13 @@ const profilePageSchema = {
     <link
       rel="preload"
       href={toPath('/fonts/archivo-latin-var.woff2')}
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href={toPath('/fonts/inter-latin-var.woff2')}
       as="font"
       type="font/woff2"
       crossorigin

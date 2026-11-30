@@ -163,3 +163,29 @@ test('language-specific ATS CVs are built and linked from the right pages', asyn
   assert.match(esHtml, /Eduardo-Paranhos-Software-Developer-CV-EN\.pdf/);
   assert.match(indexHtml, /download/);
 });
+
+test('case study routes exist with localized canonical and hreflang', async () => {
+  const routes = [
+    ['projetos/nova-hub', 'pt-BR', 'https://portfolioeduardo.elptecnologia.com.br/projetos/nova-hub/'],
+    ['en/projects/nova-hub', 'en', 'https://portfolioeduardo.elptecnologia.com.br/en/projects/nova-hub/'],
+    ['es/proyectos/nova-hub', 'es', 'https://portfolioeduardo.elptecnologia.com.br/es/proyectos/nova-hub/'],
+  ];
+
+  for (const [route, lang, canonical] of routes) {
+    const file = join(dist, route, 'index.html');
+    assert.ok(await exists(file), `missing case study route: ${route}`);
+    const html = await readFile(file, 'utf8');
+    assert.match(html, new RegExp(`<html lang="${lang}"`));
+    assert.match(html, new RegExp(`rel="canonical" href="${canonical.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}"`));
+    assert.match(html, /hreflang="pt-BR"/);
+    assert.match(html, /hreflang="en"/);
+    assert.match(html, /hreflang="es"/);
+    assert.match(html, /NOVA HUB WEB/);
+    assert.match(html, /Minha contribuição|My contribution|Mi contribución/);
+  }
+
+  const sitemap = await readFile(join(dist, 'sitemap-0.xml'), 'utf8');
+  assert.match(sitemap, /\/projetos\/nova-hub\//);
+  assert.match(sitemap, /\/en\/projects\/nova-hub\//);
+  assert.match(sitemap, /\/es\/proyectos\/nova-hub\//);
+});

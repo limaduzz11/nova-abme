@@ -1,7 +1,7 @@
 ---
 import TechIcon from './TechIcon.astro';
 import { content, type Lang } from '../data/i18n';
-import { techStackItems } from '../data/site';
+import { techGroups, techStackItems } from '../data/site';
 
 interface Props {
   lang: Lang;
@@ -9,52 +9,42 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = content[lang].techstack;
+const findTech = (id: string) => techStackItems.find((item) => item.id === id);
 ---
 
-<section class="section-shell techstack-section" id="stack" aria-labelledby="stack-title">
-  <div class="techstack-head reveal">
-    <h2 id="stack-title">{t.headingA} <em>{t.headingB}</em></h2>
-    <p>{t.subtitle}</p>
-  </div>
+<section class="section section--surface" id="stack" aria-labelledby="stack-title">
+  <div class="container">
+    <header class="section-head reveal">
+      <p class="eyebrow">{t.eyebrow}</p>
+      <h2 id="stack-title">{t.headingA} <em>{t.headingB}</em></h2>
+      <p class="section-head__intro">{t.subtitle}</p>
+    </header>
 
-  <ul class="techstack-grid reveal">
-    {
-      techStackItems.map((item) => (
-        <li class="tech-item" data-level={item.level}>
-          <button
-            type="button"
-            class="tech-orb"
-            data-tech-button
-            data-tech-name={item.name}
-            data-tech-level={t.levels[item.level]}
-            data-tech-uses={JSON.stringify(t.uses[item.id] ?? [])}
-            aria-expanded="false"
-            aria-controls="tech-detail"
-            aria-label={`${item.name} — ${t.levels[item.level]}`}
-          >
-            <span class="tech-orb__fill" aria-hidden="true" />
-            <span class="tech-orb__icon">
-              <TechIcon id={item.icon} size={26} />
-            </span>
-          </button>
-          <span class="tech-name">{item.name}</span>
-          <span class="tech-level">{t.levels[item.level]}</span>
-        </li>
-      ))
-    }
-  </ul>
+    <div class="stack-groups">
+      {
+        techGroups.map((group) => (
+          <section class="stack-group reveal" aria-labelledby={`stack-group-${group.id}`}>
+            <h3 id={`stack-group-${group.id}`}>{t.groups[group.id]}</h3>
+            <ul class="tech-list">
+              {group.itemIds.map((id) => {
+                const item = findTech(id);
+                if (!item) return null;
+                return (
+                  <li class="tech-chip">
+                    <span class="tech-chip__icon" aria-hidden="true">
+                      <TechIcon id={item.icon} size={17} />
+                    </span>
+                    <span class="tech-chip__name">{item.name}</span>
+                    <span class="tech-chip__level">{t.levels[item.level]}</span>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        ))
+      }
+    </div>
 
-  <div class="tech-detail" id="tech-detail" data-tech-detail aria-live="polite" hidden>
-    <div class="tech-detail__head">
-      <span class="tech-detail__icon" data-tech-detail-icon aria-hidden="true"></span>
-      <div>
-        <p class="tech-detail__name" data-tech-detail-name></p>
-        <p class="tech-detail__level" data-tech-detail-level></p>
-      </div>
-    </div>
-    <div class="tech-detail__body">
-      <span class="tech-detail__label">{t.usesLabel}</span>
-      <ul class="tech-detail__uses" data-tech-detail-uses></ul>
-    </div>
+    <p class="stack-note reveal">{t.note}</p>
   </div>
 </section>
