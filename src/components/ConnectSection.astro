@@ -66,7 +66,7 @@ const iconByChannel: Record<string, string> = {
                 download={channel.download ? true : undefined}
               >
                 {txt.action}
-                <span aria-hidden="true">{channel.isExternal ? '↗' : '↓'}</span>
+                <span aria-hidden="true">{channel.download ? '↓' : channel.isExternal ? '↗' : '→'}</span>
               </a>
             </span>
           </li>

@@ -1,6 +1,6 @@
 ---
 import { content, type Lang } from '../data/i18n';
-import { cvPaths, publicLinks, whatsappLink } from '../data/site';
+import { cvPaths, whatsappLink } from '../data/site';
 
 interface Props {
   lang: Lang;
@@ -12,7 +12,7 @@ const t = content[lang].hero;
 
 <section class="hero section-shell" id="top" aria-labelledby="hero-title">
   <div class="hero-grid">
-    <div class="hero-copy reveal">
+    <div class="hero-copy">
       <p class="eyebrow">{t.eyebrow}</p>
 
       <h1 id="hero-title">
@@ -24,26 +24,21 @@ const t = content[lang].hero;
       <p class="hero-lede">{t.lede}</p>
 
       <div class="hero-actions" role="group" aria-label={t.actionsLabel}>
-        <a class="button button-primary" href={cvPaths[lang]} download>
-          <span>{t.ctaCv}</span>
-          <span aria-hidden="true">↓</span>
-        </a>
-
-        <a class="button" href={publicLinks.linkedin} target="_blank" rel="noopener noreferrer">
-          <span>{t.ctaLinkedin}</span>
-          <span aria-hidden="true">↗</span>
+        <a class="button button-primary" href="#work">
+          <span>{t.projectsLink}</span>
+          <span aria-hidden="true">→</span>
         </a>
 
         <a class="button" href={whatsappLink(lang)} target="_blank" rel="noopener noreferrer">
           <span>{t.ctaWhatsapp}</span>
           <span aria-hidden="true">↗</span>
         </a>
-      </div>
 
-      <a class="hero-projects" href="#work">
-        <span>{t.projectsLink}</span>
-        <span aria-hidden="true">→</span>
-      </a>
+        <a class="text-link hero-cv-link" href={cvPaths[lang]} download>
+          <span>{t.ctaCv}</span>
+          <span aria-hidden="true">↓</span>
+        </a>
+      </div>
     </div>
   </div>
 </section>

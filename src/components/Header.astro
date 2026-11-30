@@ -8,6 +8,7 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = content[lang];
+const navToggleLabel = lang === 'pt' ? 'Menu' : lang === 'en' ? 'Menu' : 'Menú';
 ---
 
 <header class="site-header">
@@ -19,6 +20,28 @@ const t = content[lang];
         <span class="brand__role">TOTVS PROTHEUS &amp; ADVPL</span>
       </span>
     </a>
+
+    <button
+      class="nav-toggle"
+      type="button"
+      data-nav-toggle
+      aria-expanded="false"
+      aria-controls="primary-nav"
+      aria-label={t.navLabel}
+    >
+      <span class="nav-toggle__icon" aria-hidden="true"></span>
+      <span class="nav-toggle__label">{navToggleLabel}</span>
+    </button>
+
+    <nav class="primary-nav" id="primary-nav" aria-label={t.navLabel} data-nav>
+      {
+        t.nav.map((item) => (
+          <a href={item.href} data-nav-link>
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
 
     <div class="header-actions">
       <LangSwitch lang={lang} />
@@ -32,9 +55,12 @@ const t = content[lang];
         aria-keyshortcuts="Control+K"
         aria-label={t.command.menuLabel}
       >
-        <span class="command-trigger__label">Menu</span>
         <kbd aria-hidden="true">Ctrl K</kbd>
       </button>
+
+      <a class="button button-primary header-cta" href="#connect">
+        {t.business.cards.role.cta}
+      </a>
     </div>
   </div>
 </header>

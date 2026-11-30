@@ -27,6 +27,66 @@ if (reducedMotion || !('IntersectionObserver' in window)) {
 }
 
 
+// Mobile navigation: disclosure with Escape, link activation and outside click.
+const navToggle = select<HTMLButtonElement>('[data-nav-toggle]');
+const primaryNav = select<HTMLElement>('[data-nav]');
+
+if (navToggle && primaryNav) {
+  const setNavOpen = (open: boolean): void => {
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    primaryNav.classList.toggle('is-open', open);
+  };
+
+  navToggle.addEventListener('click', () => {
+    setNavOpen(navToggle.getAttribute('aria-expanded') !== 'true');
+  });
+
+  primaryNav.addEventListener('click', (event) => {
+    if (event.target instanceof Element && event.target.closest('a')) setNavOpen(false);
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape' || navToggle.getAttribute('aria-expanded') !== 'true') return;
+    setNavOpen(false);
+    navToggle.focus();
+  });
+
+  document.addEventListener('click', (event) => {
+    if (!(event.target instanceof Node)) return;
+    if (primaryNav.contains(event.target) || navToggle.contains(event.target)) return;
+    if (navToggle.getAttribute('aria-expanded') === 'true') setNavOpen(false);
+  });
+}
+
+// Scrollspy: marca a seção visível sem esconder a navegação convencional.
+const navLinks = selectAll<HTMLAnchorElement>('[data-nav-link]');
+if (navLinks.length > 0 && 'IntersectionObserver' in window) {
+  const sections = navLinks
+    .map((link) => {
+      const href = link.getAttribute('href') ?? '';
+      return href.startsWith('#') ? document.getElementById(href.slice(1)) : null;
+    })
+    .filter((section): section is HTMLElement => section !== null);
+
+  const setCurrentNav = (id: string): void => {
+    navLinks.forEach((link) => {
+      if (link.getAttribute('href') === `#${id}`) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+  };
+
+  const sectionObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) setCurrentNav(entry.target.id);
+      });
+    },
+    { rootMargin: '-18% 0px -68% 0px', threshold: 0 },
+  );
+
+  sections.forEach((section) => sectionObserver.observe(section));
+}
+
 // Stack index: an accessible tablist for technical specialities.
 const stackOptions = selectAll<HTMLButtonElement>('[data-stack-option]');
 const stackContext = select<HTMLElement>('[data-stack-context]');

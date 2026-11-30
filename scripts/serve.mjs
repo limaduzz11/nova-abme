@@ -1,6 +1,7 @@
 import { createReadStream } from 'node:fs';
 import { readFile, stat } from 'node:fs/promises';
 import { createServer } from 'node:http';
+import { createGzip } from 'node:zlib';
 import { extname, join, normalize, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -66,13 +67,24 @@ const server = createServer(async (request, response) => {
   const type = contentTypes[extname(file)] || 'application/octet-stream';
   const status = file.endsWith('404.html') && requestPath !== '/404.html' ? 404 : 200;
   const info = await stat(file);
-
-  response.writeHead(status, {
+  const headers = {
     ...securityHeaders,
-    'Content-Length': info.size,
     'Content-Type': type,
     'Cache-Control': 'no-cache',
-  });
+  };
+  const acceptsGzip = (request.headers['accept-encoding'] || '').includes('gzip');
+  const compressible = /^(?:text\/|application\/(?:javascript|json|xml|manifest\+json))/.test(type);
+
+  if (compressible && acceptsGzip && request.method === 'GET') {
+    headers['Content-Encoding'] = 'gzip';
+    headers['Vary'] = 'Accept-Encoding';
+    response.writeHead(status, headers);
+    createReadStream(file).pipe(createGzip()).pipe(response);
+    return;
+  }
+
+  headers['Content-Length'] = info.size;
+  response.writeHead(status, headers);
   if (request.method === 'HEAD') response.end();
   else createReadStream(file).pipe(response);
 });

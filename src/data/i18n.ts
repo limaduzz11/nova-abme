@@ -169,10 +169,10 @@ export const content: Record<Lang, SiteContent> = {
       eyebrow: 'EDUARDO PARANHOS · DESENVOLVEDOR DE SOFTWARE | TOTVS PROTHEUS',
       actionsLabel: 'Ações principais',
       lede: 'TOTVS Protheus · ADVPL/TL++ · APIs REST & SOAP · SQL Server. Em produção desde 2021.',
-      ctaCv: 'Baixar Currículo (PDF)',
+      ctaCv: 'Currículo (PDF)',
       ctaLinkedin: 'LinkedIn',
-      ctaWhatsapp: 'WhatsApp',
-      projectsLink: 'Ver projetos técnicos',
+      ctaWhatsapp: 'Falar comigo',
+      projectsLink: 'Ver projetos',
       scroll: 'Explorar',
     },
     engineering: {
@@ -439,7 +439,7 @@ export const content: Record<Lang, SiteContent> = {
           title: 'Template de portal corporativo em Angular e PO-UI',
           description:
             'Base de portal corporativo com PO-UI sobre Angular, pronta para integração REST com o Protheus.',
-          note: 'Template arquitetural; o build executável depende de um pacote TOTVS não público. Captura de interface pendente.',
+          note: 'Template arquitetural; o build executável depende de um pacote TOTVS não público.',
           metrics: [
             { value: 'PO-UI', label: 'design system TOTVS' },
             { value: 'Angular', label: 'portal REST-ready' },
@@ -494,13 +494,13 @@ export const content: Record<Lang, SiteContent> = {
             'Runtime experimental em C/C++ e UWP para Xbox Series em Dev Mode, investigando a execução de binários Win32 no console.',
         },
         'vanta-feed': {
-          badge: 'CONCEITO',
+          badge: 'EM IDEAÇÃO',
           name: 'VANTA Feed',
           description:
             'Conceito de organizador de feeds e fontes de informação técnica com prioridade para privacidade e leitura limpa.',
         },
         'vanta-scan': {
-          badge: 'CONCEITO',
+          badge: 'EM IDEAÇÃO',
           name: 'VANTA Scan & Doc Toolkit',
           description:
             'Conceito de utilitários locais para digitalização, tratamento e extração estruturada de documentos.',
@@ -529,13 +529,13 @@ export const content: Record<Lang, SiteContent> = {
     },
     connect: {
       title: 'VAMOS\nCONVERSAR?',
-      introBefore: 'Recrutamento (CLT/PJ) e demandas corporativas via',
+      introBefore: 'Recrutamento (CLT/PJ) diretamente comigo. Demandas corporativas via',
       introAfter: '.',
       copy: 'Copiar',
       channels: {
         whatsapp: { label: 'WhatsApp', detail: '+55 11 94466-5292', action: 'Conversar' },
         email: { label: 'E-mail', detail: 'contatoeduardoparanhos@gmail.com', action: 'Enviar' },
-        cv: { label: 'Currículo (PDF)', detail: 'PDF em português · triagem ATS', action: 'Baixar' },
+        cv: { label: 'Currículo (PDF)', detail: 'PDF em português', action: 'Baixar' },
         linkedin: { label: 'LinkedIn', detail: 'Trajetória e recomendações', action: 'Abrir' },
         github: { label: 'GitHub', detail: 'Código público e projetos', action: 'Abrir' },
         vcard: { label: 'Contato (vCard)', detail: 'Adicionar ao celular', action: 'Salvar' },
@@ -580,10 +580,10 @@ export const content: Record<Lang, SiteContent> = {
       eyebrow: 'EDUARDO PARANHOS · SOFTWARE DEVELOPER | TOTVS PROTHEUS',
       actionsLabel: 'Primary actions',
       lede: 'TOTVS Protheus · ADVPL/TL++ · REST & SOAP APIs · SQL Server. In production since 2021.',
-      ctaCv: 'Download Resume (PDF)',
+      ctaCv: 'Resume (PDF)',
       ctaLinkedin: 'LinkedIn',
-      ctaWhatsapp: 'WhatsApp',
-      projectsLink: 'View technical projects',
+      ctaWhatsapp: 'Get in touch',
+      projectsLink: 'View projects',
       scroll: 'Explore',
     },
     engineering: {
@@ -850,7 +850,7 @@ export const content: Record<Lang, SiteContent> = {
           title: 'Corporate portal template with Angular and PO-UI',
           description:
             'Corporate portal base with PO-UI on Angular, ready for REST integration with Protheus.',
-          note: 'Architectural template; the executable build depends on a non-public TOTVS package. Interface capture pending.',
+          note: 'Architectural template; the executable build depends on a non-public TOTVS package.',
           metrics: [
             { value: 'PO-UI', label: 'TOTVS design system' },
             { value: 'Angular', label: 'REST-ready portal' },
@@ -905,13 +905,13 @@ export const content: Record<Lang, SiteContent> = {
             'Experimental C/C++ and UWP runtime for Xbox Series in Dev Mode, researching Win32 binary execution on console.',
         },
         'vanta-feed': {
-          badge: 'CONCEPT',
+          badge: 'IN IDEATION',
           name: 'VANTA Feed',
           description:
             'Concept for a feed and technical-source organizer prioritizing privacy and clean reading.',
         },
         'vanta-scan': {
-          badge: 'CONCEPT',
+          badge: 'IN IDEATION',
           name: 'VANTA Scan & Doc Toolkit',
           description:
             'Concept for local utilities for document scanning, processing and structured extraction.',
@@ -940,13 +940,13 @@ export const content: Record<Lang, SiteContent> = {
     },
     connect: {
       title: "LET'S\nTALK?",
-      introBefore: 'Hiring (CLT/PJ) and corporate demands via',
+      introBefore: 'Hiring (CLT/PJ) directly with me. Corporate demands via',
       introAfter: '.',
       copy: 'Copy',
       channels: {
         whatsapp: { label: 'WhatsApp', detail: '+55 11 94466-5292', action: 'Chat' },
         email: { label: 'E-mail', detail: 'contatoeduardoparanhos@gmail.com', action: 'Send' },
-        cv: { label: 'Resume (PDF)', detail: 'English PDF · ATS-friendly', action: 'Download' },
+        cv: { label: 'Resume (PDF)', detail: 'English PDF', action: 'Download' },
         linkedin: { label: 'LinkedIn', detail: 'Career path and recommendations', action: 'Open' },
         github: { label: 'GitHub', detail: 'Public code and projects', action: 'Open' },
         vcard: { label: 'Contact (vCard)', detail: 'Add to your phone', action: 'Save' },
@@ -991,10 +991,10 @@ export const content: Record<Lang, SiteContent> = {
       eyebrow: 'EDUARDO PARANHOS · DESARROLLADOR DE SOFTWARE | TOTVS PROTHEUS',
       actionsLabel: 'Acciones principales',
       lede: 'TOTVS Protheus · ADVPL/TL++ · APIs REST & SOAP · SQL Server. En producción desde 2021.',
-      ctaCv: 'Descargar CV (PDF)',
+      ctaCv: 'CV (PDF)',
       ctaLinkedin: 'LinkedIn',
-      ctaWhatsapp: 'WhatsApp',
-      projectsLink: 'Ver proyectos técnicos',
+      ctaWhatsapp: 'Hablemos',
+      projectsLink: 'Ver proyectos',
       scroll: 'Explorar',
     },
     engineering: {
@@ -1261,7 +1261,7 @@ export const content: Record<Lang, SiteContent> = {
           title: 'Plantilla de portal corporativo con Angular y PO-UI',
           description:
             'Base de portal corporativo con PO-UI sobre Angular, lista para integración REST con Protheus.',
-          note: 'Plantilla arquitectónica; el build ejecutable depende de un paquete TOTVS no público. Captura de interfaz pendiente.',
+          note: 'Plantilla arquitectónica; el build ejecutable depende de un paquete TOTVS no público.',
           metrics: [
             { value: 'PO-UI', label: 'design system TOTVS' },
             { value: 'Angular', label: 'portal REST-ready' },
@@ -1316,13 +1316,13 @@ export const content: Record<Lang, SiteContent> = {
             'Runtime experimental en C/C++ y UWP para Xbox Series en Dev Mode, investigando la ejecución de binarios Win32 en la consola.',
         },
         'vanta-feed': {
-          badge: 'CONCEPTO',
+          badge: 'EN IDEACIÓN',
           name: 'VANTA Feed',
           description:
             'Concepto de organizador de feeds y fuentes de información técnica con prioridad en privacidad y lectura limpia.',
         },
         'vanta-scan': {
-          badge: 'CONCEPTO',
+          badge: 'EN IDEACIÓN',
           name: 'VANTA Scan & Doc Toolkit',
           description:
             'Concepto de utilidades locales para digitalización, procesamiento y extracción estructurada de documentos.',
@@ -1351,13 +1351,13 @@ export const content: Record<Lang, SiteContent> = {
     },
     connect: {
       title: '¿HABLAMOS?',
-      introBefore: 'Contratación (CLT/PJ) y demandas corporativas vía',
+      introBefore: 'Contratación (CLT/PJ) directamente conmigo. Demandas corporativas vía',
       introAfter: '.',
       copy: 'Copiar',
       channels: {
         whatsapp: { label: 'WhatsApp', detail: '+55 11 94466-5292', action: 'Conversar' },
         email: { label: 'E-mail', detail: 'contatoeduardoparanhos@gmail.com', action: 'Enviar' },
-        cv: { label: 'CV (PDF)', detail: 'PDF en inglés · filtros ATS', action: 'Descargar' },
+        cv: { label: 'CV (PDF)', detail: 'PDF en inglés', action: 'Descargar' },
         linkedin: { label: 'LinkedIn', detail: 'Trayectoria y recomendaciones', action: 'Abrir' },
         github: { label: 'GitHub', detail: 'Código público y proyectos', action: 'Abrir' },
         vcard: { label: 'Contacto (vCard)', detail: 'Agregar al teléfono', action: 'Guardar' },

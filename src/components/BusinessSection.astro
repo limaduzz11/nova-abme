@@ -17,25 +17,25 @@ const t = content[lang].business;
   </div>
 
   <div class="engagement-grid reveal">
-    <div class="engagement-card">
+    <div class="engagement-card engagement-card--featured">
       <h3 class="engagement-card__title">{t.cards.role.title}</h3>
       <p class="engagement-card__desc">{t.cards.role.description}</p>
       <div class="engagement-card__footer">
         <span class="engagement-card__note">{t.cards.role.note}</span>
-        <a class="button" href="#connect">
+        <a class="button button-primary" href="#connect">
           <span>{t.cards.role.cta}</span>
-          <span aria-hidden="true">↓</span>
+          <span aria-hidden="true">→</span>
         </a>
       </div>
     </div>
 
-    <div class="engagement-card engagement-card--featured">
+    <div class="engagement-card">
       <h3 class="engagement-card__title">{t.cards.elp.title}</h3>
       <p class="engagement-card__desc">{t.cards.elp.description}</p>
       <div class="engagement-card__footer">
         <span class="engagement-card__note">{t.cards.elp.note}</span>
         <div class="engagement-actions">
-          <a class="button button-primary" href={publicLinks.elp} target="_blank" rel="noopener noreferrer">
+          <a class="button" href={publicLinks.elp} target="_blank" rel="noopener noreferrer">
             <span>{t.cards.elp.cta}</span>
             <span aria-hidden="true">↗</span>
           </a>

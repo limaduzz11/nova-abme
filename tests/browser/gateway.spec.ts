@@ -39,7 +39,7 @@ test('mobile remains navigable and captures a reference', async ({ page }) => {
   await gotoPage(page);
 
   await expect(page.locator('#hero-title')).toBeVisible();
-  await expect(page.locator('.command-trigger')).toBeVisible();
+  await expect(page.locator('[data-nav-toggle]')).toBeVisible();
   await expect(page.locator('body')).toHaveCSS('overflow-x', 'hidden');
   await revealWholePage(page);
   await page.locator('html').evaluate((element) => element.setAttribute('data-reference-capture', 'true'));
@@ -146,12 +146,14 @@ test('page has no automated accessibility violations', async ({ page }) => {
   expect(results.violations).toEqual([]);
 });
 
-test('localized page has no automated accessibility violations', async ({ page }) => {
-  await page.goto('/en/');
-  await expect(page.locator('html')).toHaveAttribute('data-gateway-ready', 'true');
-  await revealWholePage(page);
-  const results = await new AxeBuilder({ page }).analyze();
-  expect(results.violations).toEqual([]);
+test('localized pages have no automated accessibility violations', async ({ page }) => {
+  for (const path of ['/en/', '/es/']) {
+    await page.goto(path);
+    await expect(page.locator('html')).toHaveAttribute('data-gateway-ready', 'true');
+    await revealWholePage(page);
+    const results = await new AxeBuilder({ page }).analyze();
+    expect(results.violations, path).toEqual([]);
+  }
 });
 
 test('project carousel shows one slide per view, supports keyboard and the inner site gallery', async ({ page }) => {
@@ -214,9 +216,31 @@ test('project carousel keeps one slide per view on mobile', async ({ page }) => 
   expect(dimensions.body).toBeLessThanOrEqual(dimensions.width);
 });
 
+test('header navigation is visible and mobile menu is keyboard-safe', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await gotoPage(page);
+  await expect(page.locator('[data-nav] a')).toHaveCount(5);
+  await expect(page.locator('[data-nav] a').first()).toBeVisible();
+  await expect(page.locator('.header-cta')).toBeVisible();
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.reload();
+  await expect(page.locator('html')).toHaveAttribute('data-gateway-ready', 'true');
+  const toggle = page.locator('[data-nav-toggle]');
+  const nav = page.locator('[data-nav]');
+  await expect(toggle).toBeVisible();
+  await expect(nav).toBeHidden();
+  await toggle.click();
+  await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+  await expect(nav).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+  await expect(nav).toBeHidden();
+});
+
 test('CV download resolves to the language-specific ATS PDF', async ({ page }) => {
   await gotoPage(page);
-  const ptLink = page.locator('.hero-actions a').first();
+  const ptLink = page.locator('.hero-actions a[download]').first();
   await expect(ptLink).toHaveAttribute('href', '/cv/Eduardo-Paranhos-Desenvolvedor-Software-CV-PT.pdf');
   expect(await ptLink.getAttribute('download')).not.toBeNull();
   const ptResponse = await page.request.get(new URL('/cv/Eduardo-Paranhos-Desenvolvedor-Software-CV-PT.pdf', page.url()).href);
@@ -225,7 +249,7 @@ test('CV download resolves to the language-specific ATS PDF', async ({ page }) =
 
   await page.goto('/en/');
   await expect(page.locator('html')).toHaveAttribute('data-gateway-ready', 'true');
-  const enLink = page.locator('.hero-actions a').first();
+  const enLink = page.locator('.hero-actions a[download]').first();
   await expect(enLink).toHaveAttribute('href', '/cv/Eduardo-Paranhos-Software-Developer-CV-EN.pdf');
   const enResponse = await page.request.get(new URL('/cv/Eduardo-Paranhos-Software-Developer-CV-EN.pdf', page.url()).href);
   expect(enResponse.status()).toBe(200);
